@@ -119,7 +119,7 @@ If your SSH server only offers outdated cipher algorithms that are not enabled b
 Ciphers +aes256-cbc
 ```
 
-XPipe is able to automatically configure this for simple SSH connections. For other types of SSH connections, you have to add this option by yourself. You can check which key exchange types your SSH client supports with `ssh -Q kex`.
+XPipe is able to automatically configure this for simple SSH connections. For other types of SSH connections, you have to add this option by yourself. You can check which ciphers your SSH client supports with `ssh -Q cipher`.
 
 ### Gateway tunnel / jump server failure
 

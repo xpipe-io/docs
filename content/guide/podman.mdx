@@ -13,7 +13,7 @@ XPipe supports connecting to and managing your podman containers on any local or
 
 ## Daemon
 
-The podman daemon must be running for the integration to work. If it is not running, you have to start the podman daemon service first. Since podman is designed to be rootless, you won't need to worry about root permissions as with most other container integrations.
+Podman is daemonless, so on Linux there is no service that has to be running for the integration to work. On Windows and macOS, podman containers run inside a podman machine VM, which has to be started first with `podman machine start`. Since podman is designed to be rootless, you won't need to worry about root permissions as with most other container integrations.
 
 ## Quadlets
 

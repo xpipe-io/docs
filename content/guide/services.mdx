@@ -41,7 +41,7 @@ The first optional property is the service type. This one controls how the servi
 
 If tunneling is enabled, the second optional property is the local service port. If this is left empty, XPipe will choose a random free port on your local system. If you want to tunnel it to a fixed local port, you can do that by specifying the fixed local port.
 
-For more advanced functionality, you can set the service type to custom and run a command when the service should be opened. This command can be anything you want. To replicate the browser open, for example, you would add the command `chrome localhost:$PORT`.
+For more advanced functionality, you can set the service type to custom and run a command when the service should be opened. This command can be anything you want. To replicate the browser open, for example, you would add the command `chrome $ADDRESS`.
 
 ## Automatic detection
 

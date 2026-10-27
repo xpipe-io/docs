@@ -116,7 +116,7 @@ export SSH_AUTH_SOCK=...
     On macOS, the default shell would be zsh instead of bash. But the same logic applies.
 </Callout>
 
-In general, if XPipe does not pick up the env variable properly and can't find the socket, you can set a [custom socket location](#custom-agent-linux--macos).
+In general, if you don't want to modify your shell init scripts or XPipe still does not pick up the env variable properly and can't find the socket, you can set a [custom socket location](#custom-agent-linux--macos).
 
 ### Password manager agent
 
@@ -230,7 +230,7 @@ XPipe will not interact with any external agent in this case, it will just allow
 
 ### Other auth types
 
-In case your authentication method is not covered at all by the available predefined methods, you can still choose to use the [additional SSH options](#adding-ssh-options) field to supply any arbitrary auth config data to SSH. This can be a custom agent configuration, a custom `Pkcs11Provider` option, a custom `SecurityKeyProvider` option, and more.
+In case your authentication method is not covered at all by the available predefined methods, you can still choose to use the [additional SSH options](/guide/ssh#adding-ssh-options) field to supply any arbitrary auth config data to SSH. This can be a custom agent configuration, a custom `Pkcs11Provider` option, a custom `SecurityKeyProvider` option, and more.
 
 ## Generating keys
 

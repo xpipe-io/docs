@@ -160,7 +160,7 @@ client = Client()
 store = "f0ec68aa-63f5-405c-b178-9a4454556d6b"
 
 # The schema is just a json object
-schema = client.store_info([store])[0]["config"]
+schema = client.store_info([store])[0]["rawData"]
 ```
 
 For an SSH connection, it could, for example, look something like this if it references an existing identity:
@@ -251,7 +251,7 @@ raw_password_auth = {
 }
 
 encrypted_password_auth = client.secret_encrypt_default(json.dumps(raw_password_auth))
-# {'secret': {'type': 'locked', 'encryptedValue': '0N_LSNW_Gu_kz-HzBmNC5VcMY7kJuIN-Dam0bv370fSTgIJyGPENklzovp_9kCdvPS206m-giPr-fVfV6Q=='}, 'encryptedToken': {'token': 'bDTjRHsCMgvwPiXPEt5xF6JbLuj5UuaBSheF75pB5A=='}}
+# {"secrets":[{"name":"vault","principal":"be815152-05d2-4094-84d3-f0eea9200d5f","iteration":1,"secret":"...","token":"..."}]}
 print(encrypted_password_auth)
 ```
 
@@ -264,8 +264,9 @@ raw_password_auth = {
   'value': 'passw0rd'
 }
 
-# {'secret': {'type': 'locked', 'encryptedValue': 'UhC-BIzAKx2NVNsUajnibzbctPEAIysJ9FqEcYTDG0ur-XroO-21RLUxgyxItkk3BqP8YsMLFUHYYVaEb5IsCbTD_A-M_9zj4lGBYVkFwLpdyLWXGp6m9CaNDoJv5-m4-DTzr_eS9HsDNb_hHmfAG9Vc8I4dSc6HdLbk4zF4DKvFgqN9JfljzHzmPDSnBafDIV9ZRbtKavOZ0ZvH2Ph7jO5Jr64cqX0GiPEXlU1IA95koiViLOjC2hXx4xxCxn8zvq3mHYjZLMKiGzrQqwGfAppwGE1hZbS0em9OUErG8mLKvhJCQkwEFYqJxw=='}, 'encryptedToken': {'token': 'Ifnc2k1nxdF2ZPQcn8zq6engoYi3nm1iKZ1UF3SDlg=='}}
 encrypted_password_auth = client.secret_encrypt_default(json.dumps(raw_password_auth))
+# {"secrets":[{"name":"vault","principal":"be815152-05d2-4094-84d3-f0eea9200d5f","iteration":1,"secret":"...","token":"..."}]}
+print(encrypted_password_auth)
 ```
 
 ### Encrypting key information
@@ -279,7 +280,7 @@ raw_key = '''{
 }'''
 
 encrypted_key = client.secret_encrypt_default(raw_key)
-# {'secret': {'type': 'locked', 'encryptedValue': '0N_LSNW_Gu_kz-HzBmNC5VcMY7kJuIN-Dam0bv370fSTgIJyGPENklzovp_9kCdvPS206m-giPr-fVfV6Q=='}, 'encryptedToken': {'token': 'bDTjRHsCMgvwPiXPEt5xF6JbLuj5UuaBSheF75pB5A=='}}
+# {"secrets":[{"name":"vault","principal":"be815152-05d2-4094-84d3-f0eea9200d5f","iteration":1,"secret":"...","token":"..."}]}
 print(encrypted_key)
 ```
 
@@ -471,7 +472,7 @@ encrypted_password_auth = client.secret_encrypt(json.dumps(raw_password_auth), s
 #   "identifier" : "<name of key in password manager>"
 # }'''
 raw_key = '''{
-  "type" : "none",
+  "type" : "none"
 }'''
 encrypted_key = client.secret_encrypt(raw_key, scope)
 
@@ -493,7 +494,7 @@ client.store_add(name="My Synced Identity", conn_data=data, validate=False, cate
 
 And finally, here is how to create password manager identities:
 
-```
+```python
 # Control the access for synced identities
 scope = ["role1"]
 
@@ -586,7 +587,7 @@ print(client.shell_exec(store, "echo hello world"))
 # Prints {'exitCode': 0, 'stdout': '<user>', 'stderr': ''}
 print(client.shell_exec(store, "echo $USER"))
 
-# Prints {'exitCode': 127, 'stdout': 'invalid: command not found', 'stderr': ''}
+# Prints {'exitCode': 127, 'stdout': '', 'stderr': 'invalid: command not found'}
 print(client.shell_exec(store, "invalid"))
 
 # Extract ssh version from system
