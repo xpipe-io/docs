@@ -11,7 +11,7 @@ XPipe supports connecting to and managing containers and pods of Kubernetes clus
 
 ## Adding clusters
 
-By default, XPipe will only look in the default kubeconfig file, use the default context, and use the default namespace when searching for connections. If you use other kubeconfigs, contexts, or namespaces as well, you can manually add to those via the add cluster button:
+By default, XPipe will only look in the default kubeconfig file when searching for connections. It will add all contexts defined in that file, each one using the namespace configured in the respective context. If you use other kubeconfigs, or want to use other namespaces for a context, you can manually add those via the add cluster button:
 
 ![](/images/kubernetes-add.png)
 

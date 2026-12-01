@@ -22,12 +22,12 @@ python3 -m pip install xpipe_api
 
 ## Connecting to the XPipe application
 
-To start out, you need to enable the API access in the XPipe settings. You can find that under **Settings** -> **HTTP API**. For only local API access, you don't need to worry about the API key in the settings menu.
+To start out, you need to enable the API access in the XPipe settings. You can find that under **Settings** -> **API** with the **Enable HTTP API** option. For only local API access, you don't need to worry about the API key in the settings menu.
 
 ```python
 from xpipe_api import Client
 
-# By default, Client() will read an access key from the file xpipe_auth on the local filesystem
+# By default, Client() will read an access key from the beacon-auth file in the local XPipe temp directory
 # and talk to the XPipe HTTP server on localhost.
 client = Client()
 
@@ -37,7 +37,7 @@ client = Client(ptb=True)
 
 # To connect to a remote instance with an API key
 # To make an XPipe instance allow external connections, i.e. not on localhost,
-# you have to enable the "Allow external API requests" setting in the API settings menu
+# you have to enable the "Allow API requests from outside localhost" setting in the API settings menu
 client = Client(token="foo", base_url = "http://servername:21721")
 ```
 

@@ -15,7 +15,7 @@ By default, interaction with the PVE command-line tools requires root permission
 
 If you are running a Proxmox cluster with multiple PVE systems, you have to add each one separately, usually via SSH. This is necessary as XPipe runs over the system shell and not over any Proxmox API endpoint.
 
-<Callout type="info">Interacting with more than one PVE system, e.g. a cluster of multiple PVE systems, requires at least the Homelab plan.</Callout>
+<Callout type="info">Interacting with more than one PVE system, e.g. a cluster of multiple PVE systems, requires at least the Homelab plan. PVE systems with an active Proxmox subscription, i.e. any subscription level other than the free community one, require the Professional plan.</Callout>
 
 ## Connecting to VMs
 
@@ -33,9 +33,7 @@ If the agent is not running or not fully initialized yet, you will get the follo
 
 ```
 Process returned exit code 255:
-QEMU guest agent is not running
-
-Is the VM fully started up yet?
+QEMU guest agent is not running. Is the VM completely started up yet?
 ```
 
 ### Networking
@@ -43,8 +41,9 @@ Is the VM fully started up yet?
 The network stack on a guest system also takes a few seconds to initialize all the network interfaces and to obtain an IP. If Proxmox is unable to tell the guest VM IP address, you will receive something like the following error message:
 
 ```
-Process returned exit code 255:
-Unable to determine external IP address for vmid <vmid> via network-get-interfaces
+Unable to determine external IP address for vm <name> via network-get-interfaces
+
+Is the VM fully started up, has the network interface initialized, and is the QEMU guest agent running on the guest?
 ```
 
 In this case, the networking is not initialized yet, the network interface is buggy, or you are running some kind of custom networking or firewall setup. If you are using a custom networking setup or firewall, the automatic IP detection might fail. See the [custom networking section](#custom-networking) for handling this configuration.

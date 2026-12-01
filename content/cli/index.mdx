@@ -20,7 +20,7 @@ you can add the executable manually to your ``PATH`` variable.
 
 The XPipe daemon is the core component that handles the GUI and all requests of the CLI and APIs.
 The CLI executable therefore needs to communicate with the daemon to pass the commands that it should execute.
-Any executed ``xpipe`` command starts the daemon if it is not running yet.
+Most ``xpipe`` commands start the daemon if it is not running yet. The exceptions are ``xpipe version``, which does not communicate with the daemon, and ``xpipe daemon status`` and ``xpipe daemon stop``, which only report that the daemon is not running.
 In case the daemon needs to be started prior to executing a command, you will see something like this:
 
 ```

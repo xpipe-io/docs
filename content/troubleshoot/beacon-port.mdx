@@ -5,11 +5,13 @@ description: Handling issues with binding to a port
 
 ## About
 
-XPipe utilizes an internal HTTP server to realize inter-process communication between different terminal processes, API calls, and MCP server functions. The HTTP server binds to localhost on the port `21721` (or `21722` for PTB versions). If this port is occupied or blocked, then XPipe will try to fall back to another port in the range of `21723`-`21743`. If this still fails, then XPipe won't be able to start up.
+XPipe utilizes an internal HTTP server to realize inter-process communication between different terminal processes, API calls, and MCP server functions. The HTTP server binds to localhost on the port `21721` (or `21722` for PTB versions). If another process is already listening on this port, then XPipe will fall back to the first free port in the range of `21723`-`21742`. If no free port can be found there, then XPipe won't be able to start up.
+
+If the port can't be bound for other reasons, for example because it is blocked or in an excluded port range, there is no fallback. XPipe will then show an error and continue to run without the HTTP server, so any functionality relying on it will not work.
 
 ## Managing ports
 
-You can override the default port of the XPipe application. For this, you have to set the `XPIPE_BEACON_PORT` environment variable on your system to the new port and restart XPipe.
+You can override the default port of the XPipe application. For this, you have to set the `XPIPE_BEACON_PORT` environment variable on your system to the new port and restart XPipe. Alternatively, you can also pass the port with the system property `-Dio.xpipe.app.beaconPort=<port>`. If both are set, the environment variable takes precedence. When a custom port is set via the environment variable, XPipe will not fall back to other ports.
 
 ## Startup failures
 

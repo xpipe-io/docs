@@ -201,7 +201,7 @@ If you have configured GPG keys that support authentication, you can choose to p
 This option requires `gpg` to be installed on your local system. XPipe will automatically enable SSH support for the gpg agent if not enabled yet and restart the gpg agent daemon with the correct settings.
 
 <Callout type="info">
-    This option will only show up if you have the GPG agent and `gpg` installed on your local system.
+    This option will only show up if a GPG agent configuration file `gpg-agent.conf` exists on your local system, i.e. in `~/.gnupg/` on Linux and macOS or in `%APPDATA%\gnupg\` on Windows.
 </Callout>
 
 ### Pageant
@@ -210,12 +210,12 @@ Pageant is the agent of PuTTY. If you have a lot of keys stored in the .ppk form
 
 On Windows, due to the nature of pageant, it is your responsibility to have it running correctly as you manually have to specify all keys you would like to add every time it starts. If it is running, XPipe will pass the proper named pipe via `-oIdentityAgent=...` to ssh, you don't have to include any custom config files.
 
-On Linux and macOS, in case your identities are stored in pageant, the ssh executable can use them if the agent is started. XPipe will automatically start the agent process if it is not running yet and pass the socket to SSH.
+On Linux and macOS, in case your identities are stored in pageant, the ssh executable can use them if the agent is running. XPipe does not start pageant for you, so it is your responsibility to have it running with your keys added. Pageant also has to be your primary agent, meaning that the `SSH_AUTH_SOCK` environment variable has to point to the pageant socket. Otherwise, XPipe will show an error when connecting.
 
 This integration also supports pageant instances from other variants of PuTTY like [PuTTY-CAC](https://github.com/nomorefood/putty-cac).
 
 <Callout type="info">
-    This option will only show up if you have pageant installed on your local system.
+    On Linux and macOS, this option will only show up if you have pageant installed on your local system. On Windows, it is always shown.
 </Callout>
 
 ### Other external auth

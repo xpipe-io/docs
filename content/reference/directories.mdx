@@ -3,7 +3,7 @@ title: Directory locations
 description: Information about all local directories that XPipe uses
 ---
 
-XPipe utilizes the following directories:
+XPipe utilizes the following directories. For the PTB (Public Test Build), all names use `xpipe-ptb` instead of `xpipe`, e.g. `~/.xpipe-ptb`, `/opt/xpipe-ptb`, and `/tmp/xpipe-ptb-$USER`. On Windows and macOS, the installation directories are `XPipe PTB` and `/Applications/XPipe PTB.app`.
 
 ## Installation data
 * `%LOCALAPPDATA%\XPipe` or `%ProgramFiles%\XPipe` on Windows, depending on the type of installation
@@ -31,7 +31,7 @@ Any files they are being edited in the file browser are downloaded locally and r
 Any files they are being downloaded in the file browser are saved temporarily to the following directories
 * `%TEMP%\xpipe\download` on Windows
 * `/tmp/xpipe-$USER/download` on Linux
-* `$TMPDIR/download` on macOS
+* `$TMPDIR/xpipe/download` on macOS
 
 ## Scripts
 

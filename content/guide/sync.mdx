@@ -7,6 +7,10 @@ description: Synchronizing connection data across multiple systems
 
 XPipe can synchronize all connection configuration data across multiple installations. It uses your own remote Git repository for that purpose. You can synchronize with this repository in all XPipe application instances. Every change you make in one instance will be reflected in the repository. This approach means that you have full control over your data, as you can freely choose how and where to host this repository.
 
+You can see the sync status in the bottom left corner at all times:
+
+![](/images/sync-status.png)
+
 ## Setup
 
 To start off, you need to create an empty git repository with your git provider of choice. This repository should be private:
@@ -108,20 +112,20 @@ If you don't want to host your remote git repository on some server somewhere an
 
 ### Git repositories
 
-Git and XPipe support a `file://` URL as well in addition to the more commonly used https and SSH URLs. You can create a local sync repository as follows:
+In addition to the more commonly used https and SSH URLs, you can also use a local directory as the remote repository. For this, you can just enter the absolute path of the directory in XPipe, e.g. `/home/user/xpipe_repo` or `C:\Users\User\xpipe_repo`:
+
+![](/images/sync-local.png)
+
+If the directory is not a git repository yet, XPipe will ask you whether you want to initialize a new bare git repository in it with the `Use git sync` option, or alternatively use the plain directory sync with `Use plain directory sync` instead.
+
+If you prefer to set up the repository manually, you can create it as follows:
 
 ```bash
 cd <external repo dir>
 git init --bare
 ```
 
-Note that the `--bare` option is important, without it, git can't push to the repository.
-
-Then, you can configure a file URL in XPipe:
-
-![](/images/sync-local.png)
-
-Note that the syntax for a file URL is `file://<absolute path>` where the absolute path on Windows has to be adjusted to use forward slashes and start with one as well. The path `/home/user/xpipe_repo` on Linux would become `file:///home/user/xpipe_repo` and the path `C:\Users\User\xpipe_repo` on Windows would become `file:///C:/Users/User/xpipe_repo`.
+Note that the `--bare` option is important, without it, git can't push to the repository. A `file://` URL also works, e.g. `file:///home/user/xpipe_repo` on Linux or `file:///C:/Users/User/xpipe_repo` on Windows.
 
 ### Plain directories
 
@@ -133,9 +137,9 @@ This will also sync to a directory, but without initializing a git repository. I
 
 ## Sync frequency
 
-By default, XPipe will instantly commit and push changes to the remote when they are made. This guarantees that all information is always as up to date as possible, which comes in useful when you are running multiple XPipe instances at the same time or using a team vault with multiple team members.
+By default, XPipe will instantly commit and push changes to the remote when they are made. This guarantees that all information is always as up to date as possible, which comes in useful when you are running multiple XPipe instances at the same time or using a team vault with multiple team members. If you prefer instant sync but don't want a separate commit for each change, e.g. when adding a lot of systems automatically at the same time, you can use the squash sync mode.
 
-However, if you don't need this, and use the git sync primarily as a backup functionality, you can choose to only sync once a session or even fully manually:
+However, if you don't need instant sync at all and use the git sync primarily as a backup functionality, you can choose to only sync once a session or even fully manually:
 
 ![](/images/sync-mode.png)
 
@@ -165,7 +169,7 @@ git push --force -u remote-storage HEAD
 
 The force push is required to overwrite the remote repository. Without the push, XPipe would just pull the changes from the remote repository again.
 
-Note that if multiple instances are synced to this repository, you will have to perform the reset on all instance repositories. Otherwise, starting another XPipe instance where the local reset was not performed, will push the reverted changes again.
+If multiple instances are synced to this repository, the other instances will detect that the remote history has been overwritten on their next sync. They will then ask you whether you want to discard the local changes and apply the remote state. Make sure to confirm this on every instance. Otherwise, the local changes will be merged with the remote state and the reverted changes will be pushed again.
 
 ## Team vaults
 

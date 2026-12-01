@@ -9,6 +9,8 @@ XPipe supports connecting to your EC2 instances and S3 buckets in your AWS accou
 
 ![](/images/aws.png)
 
+<Callout type="info">One AWS profile can be used for free. Using more than one AWS profile requires the Professional plan.</Callout>
+
 ## Profiles
 
 The integration works through [AWS CLI profiles](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html). A profile consists out of a region, various configuration options, and credentials. If you are already using the AWS CLI, then XPipe should work automatically on top of it. It can make use of all preconfigured profiles automatically. If you have not used the AWS CLI before, then you can quickly get started as well from within XPipe.
@@ -44,6 +46,8 @@ For EC2 instances, you have the choice whether you want to connect via normal SS
 If `Connect via SSM` is disabled, XPipe will just attempt a normal SSH connection to the current hostname and port of the system. This requires a security group to be configured for the system to allow inbound connections on the SSH port.
 
 When it is enabled, XPipe will use the [AWS Systems Manager](https://docs.aws.amazon.com/systems-manager/) to connect to the system via SSH. This does not require an exposed SSH port, but instead requires the session manager to be configured on the target instance and permissions to be properly assigned to allow its usage. For a checklist on enabling SSM, see [here](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started.html). Note that any IAM policy must allow the `AWS-StartSSHSession` document as XPipe uses SSH over SSM, not a plain SSM shell connection.
+
+If you just want a plain SSM shell session without SSH, you can also use the `Open SSM terminal` action of an EC2 instance. This will open a terminal with `aws ssm start-session` to the instance, which does not require an SSH server on the instance.
 
 ## S3 buckets
 

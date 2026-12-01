@@ -7,25 +7,52 @@ description: Interacting with remote connections through an MCP client
 
 If you haven't heard about it before, the Model Context Protocol (MCP) is an open standard developed by Anthropic. The core idea is to give AI agents a consistent way to connect with tools, services, and data, no matter where they are or how they’re built. If you are using any AI-powered application like Cursor, Claude, or others, you can get started right away as they all support MCP.
 
-XPipe provides an MCP server on a local HTTP server that an MCP client of your choice can connect to. Once connected, the MCP client can connect to remote systems, interact with file systems, run commands, and more. How much the agent can do depends on the amount of privileges you give the MCP server in XPipe. You will have to explicitly enable every kind of actions that can potentially modify a system.
+XPipe provides an MCP server on a local HTTP server that an MCP client of your choice can connect to. Once connected, the MCP client can connect to remote systems, interact with file systems, run commands, and more. All tools, including the ones that can modify a system, are available to the MCP client. If you want to prevent modifications for certain systems, you can enable the `Disable scripts` option in the configuration of their connection category. Any tool calls that can potentially modify a system, e.g. running commands or writing files, will then be rejected for connections in that category.
 
 ## Getting started
 
-First, you will have to enable the MCP server feature in the settings menu as it is disabled by default. Once enabled, any local application can interact with your connections in XPipe via the MCP interface with an API key:
+XPipe also comes with a built-in agent integration for terminal-based AI agents. When an agent is configured in the settings, a restricted MCP server is used for the agent sessions launched from XPipe. This restricted server only gives the launched agent access to the connections it was opened for and can't be used by external MCP clients. You don't need to enable anything for this.
+
+## Agent integration
+
+XPipe comes with a full integration for all common AI agent harnesses in the terminal, which includes: Claude Code, Codex CLI, GitHub Copilot CLI, Grok CLI, Hermes, Junie, OpenCode, and Qwen Code. It works out of the box and allows you to open a terminal agent session to your remote system with the click of a button. The session is preconfigured so that the agent understands it is working exclusively on the remote system. The session is also isolated to a certain system, meaning that the agent can't just connect to any other systems or do something else that is not approved.
+
+The main focus here is to provide an integration that aligns with XPipe's workflow and security principles. The integration is flexible, meaning that it can connect to your agent wherever it runs: Either on your local machine (not really recommended), or better a sandboxed environment or server, which has the only purpose of running your installed agent. XPipe will then connect your agent sandbox to your remote system that you want to open a session to. Every part is isolated from each other, so the agent can't access any important information like connection credentials, it has only access to a shell to the remote system.
+
+![](https://xpipe.io/assets/images/BlogPage/agents-terminal.png)
+
+You can switch between the normal mode and agent mode with a new button:
+
+![](https://xpipe.io/assets/images/BlogPage/agent-mode.png)
+
+There is also support for multi-agent sessions where the agent gets access to many systems at the same time via batch mode. The agent can then perform actions across different systems at the same time, e.g. to coordinate fixing networking issues between multiple systems or upgrading them:
+
+![](https://xpipe.io/assets/images/BlogPage/agents-multi.png)
+
+You can enable this in the settings menu.
+
+![](https://xpipe.io/assets/images/BlogPage/agents.png)
+
+The MCP server also received several upgrades, improved background command support, proper command cancel handling, additional tools, and more.
+
+You can still use the MCP features with your own custom MCP client as before as well.
+
+
+## External MCP client
+
+If you want to use the MCP server with your own MCP client, e.g. an IDE, or give a client full access to all connections, you will have to enable the `Enable external MCP server` setting in the settings menu as it is disabled by default.
+
+Once enabled, any local application can interact with your connections in XPipe via the MCP interface with an API key. It will show the connection information various different common formats that you can just copy-paste into your client:
 
 ![](/images/mcp-settings.png)
-
-When the MCP server is enabled, it will show the connection information various different common formats that you can just copy-paste into your client:
-
-![](/images/mcp-instructions.png)
 
 Once your client is configured, reloading the MCP integrations should recognize the XPipe MCP server and its provided capabilities:
 
 ![](/images/mcp-cursor-settings.png)
 
-Note that the streamable HTTP transport protocol is required. This is relatively new and might not be supported by all clients yet. If your MCP client only supports the SSE transport, then you won't be able to connect to the XPipe MCP server. XPipe will show an error message if a client attempts to connect via SSE.
+Note that the streamable HTTP transport protocol is required. Some clients use SSE by default when connecting via HTTP. If your MCP client uses the SSE transport, then you won't be able to connect to the XPipe MCP server, so make sure it uses the streamable implementation. XPipe will show an error message if a client attempts to connect via SSE.
 
-## The first prompt
+### The first prompt
 
 To test whether everything works, you can execute your first prompt. You can use the following prompt to see how it works:
 
@@ -37,6 +64,9 @@ List files of directory / on system local machine (otherwise)
 This should call the `list_files` MCP tool of XPipe. Your agent should detect automatically that this capability is available and delegate calls to XPipe that match the available XPipe tools. It is not deterministic how your client interprets these statements, so there might be different steps and invocations depending on what the client thinks is best. For example, running this in Cursor results in the following:
 
 ![](/images/mcp-list.png)
+
+## Usage
+
 
 ## Executing proper prompts
 
@@ -74,7 +104,7 @@ On the same note, your agent can remember all the other MCP tool call results as
 
 ### Passing additional context
 
-To pass additional global context to the MCP client, for example, information about your network details, you can use the MCP context setting:
+To pass additional global context to the MCP client, for example, information about your network details, you can use the `Additional MCP context` setting. This context is passed to external MCP clients and agents launched from XPipe alike:
 
 ![](/images/mcp-context.png)
 
@@ -94,7 +124,7 @@ For advanced usage, it might also make sense to just utilize the [Python API](/g
 
 ## MCP schema reference
 
-You can find the MCP schema files at https://github.com/xpipe-io/xpipe/tree/master/app/src/main/resources/io/xpipe/app/resources/mcp. The names and parameters of most schemas should be pretty self-explanatory. It is however still good to check them out to discover such things as that the `list_files` tool also supports a recursive listing.
+You can find the MCP schema files at https://github.com/xpipe-io/xpipe/tree/master/app/src/main/resources/io/xpipe/app/resources/mcp. The names and parameters of most schemas should be pretty self-explanatory. It is however still good to check them out to discover such things as that the `find_file` tool also supports a recursive search through subdirectories.
 
 To use the MCP integration effectively, you will need to know what tools XPipe provides to your MCP client. Otherwise, you might run into situations where your agent is not sure what to do with your prompt. If it can't find any matching MCP tool integration for a certain task, it will automatically resort to giving generic answers without any useful information.
 

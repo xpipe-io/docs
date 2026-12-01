@@ -43,37 +43,63 @@ If the identity contains a key file, then this key file must be synced to the gi
 
 ![](/images/id-sync.png)
 
-You can control whether this identity should be available only for your user or all users in a team vault. If you don't use a team vault, this option is greyed out.
+In a [team vault](/guide/team-vault) with role-based access control, you can restrict access to this identity to certain roles with the `Role-based identity access` option. By default, an identity is available to all roles. If you don't use a team vault with roles, this option is unavailable.
 
 ![](/images/id-personal.png)
 
-This property is visible in the connection hub where personal (= only available to your user) and global identities (= available to all users) have different descriptions:
+This property is visible in the connection hub where role-based identities (= only available to the selected roles) and global identities (= available to all users) have different descriptions:
 
 ![](/images/id-scope.png)
 
-An identity that is not available to a user, e.g. if it belongs to another user and the identity is marked as personal, then the identity will not show up for the other user. Any connections using this identity will also not show up for the other user. This allows you to keep connections and identities for yourself, even in a shared team vault.
+An identity that is not available to a user, i.e. if the user does not have any of the roles it is restricted to, will not show up for that user. Any connections using this identity will also not show up for that user. This allows you to keep connections and identities restricted to certain roles, even in a shared team vault.
 
 ## Password manager identities
 
-If you use a password manager to store credentials and maybe also SSH keys, then you can use password manager identities to retrieve this data directly. These identities can only be created if a [password manager](/guide/password-manager) is configured in the settings. Whether password manager identities also support SSH keys it depends on the individual password manager and whether the agent integration is enabled in the settings menu.
-
-![](/images/id-pwman.png)
-
-The first part, the credentials entry, specifies how to retrieve a username + password credentials entry from the password manager. Since identities are flexible, the username or password might be optional, depending on how the identity is used.
-
-If the password manager supports an SSH agent and the agent integration is enabled in the settings menu, you can specify either the public key or the name of the SSH key you want to use. The select button on the right of the agent key selector field it provides you with an easy-to-use dialog to autofill this information.
-
-You can also choose the user access similar to synced identities when you are using a team vault.
+If you use a password manager to store credentials and maybe also SSH keys, then you can use password manager identities to retrieve this data directly. These identities can only be created if a [password manager](/guide/password-manager) is configured in the settings. Whether password manager identities also support SSH keys depends on the individual password manager and whether the agent integration is enabled in the settings menu.
 
 For more information on how to connect your password manager to XPipe, see the [password manager docs](/guide/password-manager).
 
+When setting up with a password manager that does not support retrieving full credentials (e.g. user + password + key) together, you will first get the choice of what kind of combination of credentials you want to retrieve:
+
+![](/images/id-pwman-type.png)
+
+This is the case for something like Bitwarden as it does not allow you to store a pair of username + key. If you want to use an SSH key stored in Bitwarden, you therefore have to manually enter the username here. If you instead use something like Keeper or Proton Pass, you won't get this menu option as those password managers can store any combination of data together.
+
+Regardless of this, you then just fill out the information you want to retrieve. This can look something like this:
+
+![](/images/id-pwman-creds.png)
+
+If the password manager supports an SSH agent and the agent integration is enabled in the settings menu, you can specify either the public key or the name of the SSH key you want to use. The select button on the right of the agent key selector field it provides you with an easy-to-use dialog to autofill this information:
+
+![](/images/id-pwman-key.png)
+
+You can also restrict access to certain roles with the `Role-based identity access` option, similar to synced identities, when you are using a team vault with role-based access control. A password manager identity can be either local or synced, depending on which category you put it into. For a synced one, you will have to make sure that you have access to the same password manager and its entries on the other systems as well.
+
+## Mode-based identities
+
+A mode-based identity is an identity entry that can quickly switch between multiple contained identities based on which mode you are currently operating in. You can switch the active identity mode for all connections at once with a button, e.g. to work with read-only users by default and only switch to admin users when needed. You can define your own modes in the settings menu.
+
+There is also a built-in agent identity mode, which is automatically activated when you enable [agent mode](), so you can give AI agents a separate, less privileged user automatically.
+
+![](/images/identity-modes.png)
+
+The identity mode button at the top will show once more than one identity modes are available. This can happen either by configuring an agent or if you manually add new identity modes in the settings menu:
+
+![](/images/identity-modes-prefs.png)
+
+When configuring a mode-based identity, you have to assign each identity at least one mode:
+
+![](/images/identity-modes-config.png)
+
+You can also choose to bind the identities exclusively to it so they will be shown as children in the connection hub interface.
+
 ## Multi identities
 
-A multi identity contains a list of available identities. If any of those identities are marked as personal and are inaccessible to another user, then a multi identity will automatically filter those out. The same applies if a multi identity is synced but some individual identities, e.g. local ones, are not.
+A multi identity contains a list of possible identities. If any of those identities are restricted to roles that another user does not have, then a multi identity will automatically filter those out for that user. The same applies if a multi identity is synced but some individual identities, e.g. local ones, are not. It will then pick the first available identity or the one that is explicitly selected.
+
+This allows you to implement multiple different approaches for a flexible identity selection based on your role access (if you use a team vault), which system you are currently on, and which identity you prefer.
 
 ![](/images/multi-identity.png)
-
-It supports fast switching between individual identities, allowing for a flexible usage in various different scenarios. Below for possible usages.
 
 ### Login switching
 
@@ -89,19 +115,19 @@ This will also automatically log out and reset any active background shell sessi
 
 ### Team vaults
 
-In a team vault environment, different team members might want to use different identities to connect to the same system. In contrast to the manual user switching, this can be done automatically in team vaults. A multi identity contains a list of available identities, and if any of those identities are marked as personal and are inaccessible to another user, then a multi identity will automatically filter those out.
+In a team vault environment, different team members might want to use different identities to connect to the same system. In contrast to the manual user switching, this can be done automatically in team vaults. A multi identity contains a list of available identities, and if any of those identities are restricted to roles that another user does not have, then a multi identity will automatically filter those out for that user.
 
-By creating a synced multi identity and letting each user add their personal identity to it, a multi identity will automatically take care of applying the identity that is available to a user. It will use the available personal identity while keeping the same connection configuration for everyone in the shared vault.
+By creating a synced multi identity and letting each user add their own role-based identity to it, a multi identity will automatically take care of applying the identity that is available to a user. It will use the available identity while keeping the same connection configuration for everyone in the shared vault.
 
 You can start by creating the multi identity for the first user:
 
 ![](/images/multi-identity-team.png)
 
-Then, another user in the team vault can retrieve the team identity on a sync, but not the `team-user-1` identity, as it is marked as personal. The other user can then add their personal identity to the `team-identity` as well:
+Then, another user in the team vault can retrieve the team identity on a sync, but not the `team-user-1` identity, as it is restricted to a role the other user does not have. The other user can then add their own role-based identity to the `team-identity` as well:
 
 ![](/images/multi-identity-user2.png)
 
-Since the `team-user-1` identity is not available to the other user, it will be shown as `Unknown`. From the perspective of the other user, the multi identity will use their personal identity:
+Since the `team-user-1` identity is not available to the other user, it will be shown as `Unknown`. From the perspective of the other user, the multi identity will use their own identity:
 
 ![](/images/multi-identity-team2.png)
 

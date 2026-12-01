@@ -7,11 +7,11 @@ description: Accessing XPipe remotely
 
 XPipe is a desktop application first and foremost. It requires a full desktop environment with various installed applications such as terminals, editors, shells, CLI tools, and more to function. A pure web-based interface for XPipe therefore does not fit very to this approach.
 
-Since there is still demand to access your XPipe environment remotely for when you are not at your desktop, there exists the so-called **XPipe Webtop** for this. XPipe Webtop is a web-based desktop environment that can be run in a container and accessed from a browser or the mobile app. The desktop environment is based on KDE6 and comes with XPipe and various terminals, editors, and more tools preinstalled and configured. It also comes with an extension system to install necessary tools on-demand, for example, specific password managers or terminals.
+Since there is still demand to access your XPipe environment remotely for when you are not at your desktop, there exists the so-called **XPipe Webtop** for this. XPipe Webtop is a web-based desktop environment that can be run in a container and accessed from a browser. The desktop environment is based on KDE6 and comes with XPipe and various terminals, editors, and more tools preinstalled and configured. It also comes with an extension system to install necessary tools on-demand, for example, specific password managers or terminals.
 
 ![](/images/webtop.png)
 
-The container image is an OCI image, meaning that you can deploy it on any OCI-compatible container runtime. This includes docker, podman, and through the OCI compatibility layer also now Proxmox PVE 9+. You have the option to either use the [deployment wizard](#wizard) to easily create a deployment for you, or alternatively use this page as a reference to deploy the container fully manually.
+The container image is an OCI image, meaning that you can deploy it on any OCI-compatible container runtime. This includes docker, podman, and through the OCI compatibility layer also now Proxmox PVE 9.1+. You have the option to either use the [deployment wizard](#wizard) to easily create a deployment for you, or alternatively use this page as a reference to deploy the container fully manually.
 
 ## Wizard
 
@@ -21,7 +21,9 @@ You can open the deployment wizard from within the XPipe application:
 
 To choose a valid deployment target, the server needs to be added to XPipe first. Then, you can choose it in the selector:
 
-![](/images/webtop-wizard.png)
+![](/images/webtop-wizard-1.png)
+
+![](/images/webtop-wizard-2.png)
 
 There you can fill out all the configuration settings for the webtop and create a deployment template. This template can then be automatically deployed to create a container on the target system.
 
@@ -31,7 +33,7 @@ There you can fill out all the configuration settings for the webtop and create 
 
 You can also choose to set up the container manually if you prefer. This section covers all the steps for docker. Note that for Proxmox, the wizard is strongly recommended as the manual deployment of OCI images in Proxmox is still not a very polished experience.
 
-The webtop image can be found at `ghcr.io/xpipe-io/xpipe-webtop:ptb`. All images can be found in the [webtop container registry](https://github.com/xpipe-io/xpipe-webtop/pkgs/container/xpipe-webtop).
+The webtop image can be found at `ghcr.io/xpipe-io/xpipe-webtop:main`. All images can be found in the [webtop container registry](https://github.com/xpipe-io/xpipe-webtop/pkgs/container/xpipe-webtop).
 
 The webtop has the default ports to access the web interface at:
 
@@ -47,7 +49,7 @@ Docker compose is recommended to deploy the webtop environment.
 ```yaml
 services:
   webtop:
-    image: ghcr.io/xpipe-io/xpipe-webtop:ptb
+    image: ghcr.io/xpipe-io/xpipe-webtop:main
     container_name: xpipe-webtop
     hostname: xpipe-webtop
     environment:
@@ -61,7 +63,6 @@ services:
     ports:
       - 127.0.0.1:3000:3000 # HTTP, only accessible on localhost. When accessed not from localhost, it will complain about an insecure connection
       - 127.0.0.1:3001:3001 # HTTPS
-      - 127.0.0.1:21222:21222 # SSH (optional, see below)
       - 127.0.0.1:21721:21721 # API (optional, see below)
     restart: unless-stopped
     shm_size: 256mb # Some apps in the webtop use a lot of shared memory, so this needs to be increased here from the default value
@@ -88,12 +89,6 @@ If your setup already uses a VPN like tailscale, netbird, etc., you can use it t
 
 Alternatively, you can use a proper separate authentication solution in front of the actual webtop environment. You can use authentication providers like Authelia, Authentik, KeyCloak, and others to put in front of your webtop. This also allows you to expose the system publicly without the need for a VPN, assuming that you have set up your authentication system correctly.
 
-#### Mobile app
-
-If the primary use of the webtop is for you to access it from a mobile device when you are away from your desktop, then you can use the XPipe mobile app on Android and iOS. This app supports an SSH-only approach where only the SSH port needs to be reachable. The app will then connect via SSH key auth and tunnel the connection via SSH, making it secure to use.
-
-This can then be publicly exposed as the SSH port is secured via a key that is only available to the mobile app. The mobile setup also supports using VPNs when they are configured for the container.
-
 ### VPN configuration
 
 You can add the container to a VPN if your VPN is supported. Currently supported are Tailscale and Netbird. You can enable this feature by setting the environment varible `XPIPE_VPN=tailscale` or `XPIPE_VPN=netbird`.
@@ -103,6 +98,8 @@ This allows you to connect to the container from within your VPN and also connec
 #### Tailscale
 
 For tailscale, the container does not need to be privileged, but requires the host system on which the container is running on to have tailscale installed. This is required, otherwise the connectivity will not work.
+
+Optionally, you can set the environment variable `XPIPE_VPN_HOST` to the tailscale node ID of the host system, which is the `Self.ID` value in the output of `tailscale status --json` on the host. XPipe will then check on startup whether the host system is online in your tailnet and show an error if it is not. The deployment wizard sets this variable automatically.
 
 #### Netbird
 
@@ -119,8 +116,6 @@ The environment variable `LC_ALL` can be used to start this image in a different
 ```
 -e LC_ALL=zh_CN.UTF-8
 ```
-
-The web interface has the option for "IME Input Mode" in the settings, which will allow non english characters to be used from a non en_US keyboard on the client. Once enabled, it will perform the same as a local Linux installation set to your locale.
 
 ### API server
 
@@ -186,13 +181,13 @@ Other system data, e.g. packages that you installed or upgraded yourself, will b
 
 Update image:
 ```bash
-docker-compose pull webtop
+docker-compose pull xpipe-webtop
 ```
 
 Update container:
 
 ```bash
-docker-compose up -d webtop
+docker-compose up -d xpipe-webtop
 ```
 
 You can also remove the old dangling images:

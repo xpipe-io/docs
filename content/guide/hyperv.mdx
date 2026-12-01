@@ -9,6 +9,8 @@ XPipe supports connecting to and managing your Hyper-V VMs running on a Windows 
 
 ![](/images/hyperv.png)
 
+<Callout type="info">Interacting with Hyper-V systems requires at least the Homelab plan.</Callout>
+
 Interacting with Hyper-V requires Administrator privileges by default, unless your Windows user is added to the local group called `Hyper-V Administrators`. If your user is not a part of this group, this means that for remote hosts, your user needs to have Administrator privileges. For local Hyper-V VMs on your local machine, XPipe needs to be run as Administrator in order to access them in that case.
 
 ## Guest agent
@@ -17,15 +19,37 @@ To have access to a VM from the outside, the VM needs to have the Hyper-V Integr
 
 ## Connecting to VMs
 
-For Windows VMs, Hyper-V supports a special connection method using [PsSession](/guide/pssession), which XPipe will use by default and won't require any SSH server. Since SSH is still the preferred connection method, you can also look into [setting up an SSH server on your Windows VM](/guide/ssh#windows-ssh-servers). XPipe will automatically prefer an SSH connection if available but fall back to PsSession if not. It will display the current status of which connection method it uses for each VM:
+XPipe supports connecting to Hyper-V guests with PsSession, SSH, and RDP. For shell connections, XPipe will automatically prefer an SSH connection if available but fall back to PsSession if it isn't and the guest OS is Windows. It will display the current status of which connection method it uses for each VM:
 
 ![](/images/hyperv-status.png)
 
-The guest agent takes a few seconds to start up and initialize, so you might have to wait until the VM is fully started before you can successfully connect to it in XPipe. Otherwise, XPipe will report that the system is not reachable as it does not advertise an IP address.
-
 <Callout type="info">Prior to any connection being established, XPipe might report Windows 11 VMs as Windows 10. This is due to the actual VM information reporting wrong data due to Microsoft's compatibility approach for Windows 11 upgrades.</Callout>
 
-For non-Windows system, you need to have an SSH server installed and running on the guest VM so that you can log in as your user with whatever authentication method you prefer. XPipe uses the Hyper-V host system as an SSH gateway, meaning that your guest VM does not have to be reachable from the outside on the SSH port. It will fully work only using internal networking.
+The guest agent process takes a few seconds to start up and initialize when you start a VM, so you might have to wait until the VM is fully started before you can successfully connect to it in XPipe. Otherwise, XPipe will report that the system is not reachable as it does not advertise an IP address yet.
+
+### Windows PsSession
+
+For Windows VMs, Hyper-V supports a special connection method using [PsSession](/guide/pssession), which XPipe will use by default and won't require any SSH server. If you are just looking for a basic connection, this should be enough. If you are looking for more advanced features like establishing tunnels and more, using SSH is the better option.
+
+### SSH
+
+For a Windows guest, since SSH is still the preferred connection method, you can look into [setting up an SSH server on your Windows VM](/guide/ssh#windows-ssh-servers). Once that is running, XPipe will automatically switch to using SSH. For non-Windows systems, you need to have an SSH server installed and running on the guest VM so that you can log in as your user with the authentication method you prefer.
+
+XPipe uses the Hyper-V host system as an SSH gateway, meaning that your guest VM does not have to be reachable from the outside on the SSH port. It will fully work only using internal networking.
+
+### RDP
+
+If you only need to access the VM via a desktop interface, using the integrated Hyper-V display is the best option. This one works automatically and does not require any configuration like providing credentials. It works through the same interface as the Hyper-V manager.
+
+You can add this entry by clicking on the RDP button:
+
+![](/images/hyperv-rdp.png)
+
+You can also edit the configuration of these RDP entries:
+
+![](/images/hyperv-rdp-edit.png)
+
+This RDP display also works on remote Hyper-V hosts by tunneling the RDP traffic when needed.
 
 ## Custom networking
 

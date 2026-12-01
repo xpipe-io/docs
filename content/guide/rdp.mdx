@@ -7,7 +7,7 @@ description: Launching RDP connections
 
 XPipe acts as a connection hub to launch your connections. For that reason, it doesn't implement the RDP stack itself. Instead, it focuses on giving you the ability to quickly launch RDP connections with your preferred RDP client. In most cases, this will be mstsc on Windows, Remmina on Linux, and the Microsoft Remote Desktop app / Windows app on macOS.
 
-For Windows, the mstsc integration comes with its own tabbed docking window as mstsc itself is missing this functionality:
+On Windows, XPipe embeds the native Microsoft RDP ActiveX control directly into its own remote desktop window, which can hold multiple RDP sessions at once. This gives you a fully integrated experience without any external windows or additional security warnings. You can choose which Microsoft RDP implementation to use in the RDP settings: mstsc, msrdc, or the Windows App, if they are installed. Alternatively, you can also use Devolutions Remote Desktop Manager or a custom RDP client.
 
 ![](/images/rdp-dock.png)
 
@@ -21,11 +21,13 @@ The basic form of RDP connections are direct RDP connections to a system without
 
 ![](/images/rdp-direct-creation.png)
 
-In this case, XPipe will just assemble the .rdp file with all the necessary options, including any additional RDP options you specified.
+In this case, XPipe will just pass all the necessary options to your RDP client, including any additional RDP options you specified. For the embedded Microsoft RDP clients on Windows, these options are applied directly to the RDP control. For other clients, XPipe will assemble a connection file for the client, e.g. an .rdp file or a Remmina profile, depending on the client.
 
 The gateway option allows you to tunnel the RDP traffic over an intermediate system without establishing a tunnel to the target system. This is useful if you can only reach an RDP host over a bastion system and don't want to manually create tunnels all the time.
 
 ### Remote desktop gateways
+
+<Callout type="info">Using remote desktop gateways is supported starting from the Professional plan.</Callout>
 
 You can also create and use remote desktop gateway servers for RDP:
 
@@ -65,6 +67,10 @@ These options have the format `option:type:value`. So for example, to disable th
 disable wallpaper:i:1
 redirectcomports:i:0
 ```
+
+Not every client supports all of these properties:
+- The embedded Microsoft RDP clients on Windows only support the properties that have an equivalent setting in the RDP control. This includes the device redirection options, audio and video options, color depth, compression, reconnection, connection type, performance options like `disable wallpaper`, `keyboardhook`, and `alternate shell`. Any other properties are ignored. For `drivestoredirect` and `devicestoredirect`, only the value `*` to redirect everything is supported.
+- Remmina does not support additional RDP options at all.
 
 ## RDP RemoteApps
 

@@ -22,3 +22,11 @@ Creating a PowerShell remote session connection is pretty simple, assuming that 
 ![](/images/pssession.png)
 
 By default, a computer name is not included in the local trusted hosts list. If that is the case, XPipe will ask you for confirmation to trust the system and add it to the list.
+
+### Administrator privileges
+
+If the system that opens the PsSession is a Windows system, which is usually your local machine, PowerShell remoting requires Administrator privileges. On your local machine, this means that XPipe has to be run as Administrator. Otherwise, you will get an error that XPipe is not running as Administrator and can therefore not use PowerShell remoting.
+
+### Non-Windows systems
+
+WinRM-based remoting is not supported when the PsSession is opened from a non-Windows system, e.g. from a Linux or macOS machine. In that case, XPipe will instead use [PowerShell remoting over SSH](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ssh-remoting-in-powershell) with PowerShell Core (`pwsh`). This requires PowerShell Core to be installed on the system that opens the session and the remote system to be configured for PowerShell remoting over SSH.

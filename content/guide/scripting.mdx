@@ -114,7 +114,7 @@ Note that there is currently no verification for arguments, so if you have a dif
 
 #### Execution
 
-You can either run the script in a new terminal window, or in the file browser to just see its output. If your script requires any interactive input, you should run it in a terminal. If you only care about the output, and no interactivity is required, running it in the file browser will work fine.
+You can either run the script in a new terminal window, in the file browser to just see its output, or silently in the background. If your script requires any interactive input, you should run it in a terminal. If you only care about the output, and no interactivity is required, running it in the file browser will work fine. If you don't need to see any output at all, you can run it silently in the background.
 
 For example, if you want to create a script that diffs two files, using the script
 
@@ -133,3 +133,27 @@ For example, with a simple shell script like
 ![script-shell](/images/script-shell.png)
 
 you can run the commands on any compatible system with `git-push.sh "<message>"` in a terminal session if the script is enabled. The script file will be automatically created by XPipe in the background on the target system and added to the temporary terminal session PATH so that you can run it immediately.
+
+## Script sources
+
+This page covered the manual script creation until now. If you want to use external scripts, e.g. from a local directory or a remote git repository, you can do so by using a script source:
+
+![](/images/script-source.png)
+
+Those can be configured in a straight way:
+
+![](/images/script-source-config.png)
+
+Once created, you can choose to import individual scripts with the import button:
+
+![](/images/script-source-import.png)
+
+And then select which ones to import:
+
+![](/images/script-source-import-menu.png)
+
+The scripts that get added will look something like this:
+
+![](/images/script-source-created.png)
+
+They are not yet completed as you still need to configure the execution type, i.e. how they should be used.

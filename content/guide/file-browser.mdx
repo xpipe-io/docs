@@ -59,8 +59,6 @@ On the right, you have the ability to cancel the transfer. This will result in a
 
 Due to the alternative implementation of how the file browser works internally by default, the transfer speeds might not be reaching their potential maximum when considering the network transfer speed. The main limitation of the transfer speeds are the individual shells involved of both the source and target systems. The stdio streams of any shell have a limit to their transfer speeds, and the transfer being dependent on two different shells stdio streams will make the transfer slower.
 
-Especially Windows shells like cmd or PowerShell are significantly slower than POSIX compliant shells like bash. A more modern shell like pwsh for Windows has improved transfer speeds. Therefore, if you frequently transfer large files via Windows systems, installing pwsh with `winget install -e --id Microsoft.PowerShell` might make sense for you.
-
 ### SFTP
 
 If you're looking to transfer large files and want to achieve optimal transfer speed for SSH connections, you can switch to using an SFTP session. You can switch to pure SFTP in any SSH-based file browser session in the context menu for a directory:
@@ -150,6 +148,10 @@ You can sort the file list by any different column property, for example, the fi
 
 ![](/images/columns-sort.png)
 
+The date column is usually shown in your local timezone, unless the server tools do not allow for a proper timezone formatting, like with cmd.exe login shells. You can modify the date format in the settings menu:
+
+![](/images/browser-date-prefs.png)
+
 ## Tree view
 
 The file browser comes with a quick access menu that you can open for each directory by clicking on the arrows:
@@ -166,7 +168,7 @@ The tree view is fully controllable using your keyboard. You can navigate the me
 
 ## VsCode workspaces
 
-If you are using VsCode, you might be familiar with the remote workspaces feature where you can open and navigate remote directories via SSH. This feature is also integrated in the XPipe file browser so that you can automatically launch this remote workspace in VsCode automatically via the `Open in VsCode remote` option.
+If you are using VsCode, you might be familiar with the remote workspaces feature where you can open and navigate remote directories via SSH. This feature is also integrated in the XPipe file browser so that you can automatically launch this remote workspace in VsCode via the `Open in VsCode` option. This option also supports other VsCode-based editors with remote SSH support, namely VsCode Insiders, Cursor, Windsurf, Kiro, Trae, VSCodium, and Antigravity.
 
 ![](/images/browser-vscode.png)
 

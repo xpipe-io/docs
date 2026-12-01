@@ -19,15 +19,17 @@ On Windows, you can dock terminals to the XPipe application window. When enabled
 
 A docked terminal is fixed to the XPipe window but can also be detached from it. If you move the terminal window away manually, e.g. by dragging it or using keyboard shortcuts, it enters a detached state where XPipe no longer manages the terminal.
 
-You can also minimize the terminal normally, plus also toggle the terminal with the terminal dock button that will show up at the bottom right when a terminal is active:
+You can also minimize the terminal normally, plus also toggle the terminal with the terminal dock button that will show up at sidebar when a terminal is active:
 
-![Dock toggle](/images/dock-toggle.png)
+![](/images/dock-toggle-right.png)
+
+![](/images/dock-toggle-left.png)
 
 The dock button will also change the icon depending on the terminal state, e.g. when it is detached or minimized.
 
 This button also has the shortcut of CTRL+T assigned to it, meaning that you can show the terminal again with CTRL+T while XPipe has focus. Note that you can't use the same shortcut to hide the terminal again unless the XPipe window has focus as usually the terminal becomes focused once it gets shown.
 
-If you want to disable the terminal docking completely, you can do so in the settings menu:
+If you want to disable the terminal docking completely, you can do so in the settings menu. There are two separate settings, `Dock terminal window to connection hub` and `Enable file browser terminal docking`, so you have to disable both:
 
 ![Dock setting](/images/dock-setting.png)
 
@@ -43,7 +45,7 @@ In this example, you can see that the left XPipe window has focus, so it will re
 
 ## Multiplexers
 
-XPipe comes with integrated support for the terminal multiplexers [tmux](https://github.com/tmux/tmux/wiki), [zellij](https://zellij.dev/), and [GNU screen](https://www.gnu.org/software/screen/). Using terminal multiplexers allows you to make proper use of terminals that don't support opening new tabs from XPipe. So if your favorite terminal here is listed as not recommended as it does not support tabs, using a multiplexer can fix this limitation.
+XPipe comes with integrated support for the terminal multiplexers [tmux](https://github.com/tmux/tmux/wiki), [zellij](https://zellij.dev/), [herdr](https://herdr.dev/), and [GNU screen](https://www.gnu.org/software/screen/). Using terminal multiplexers allows you to make proper use of terminals that don't support opening new tabs from XPipe. So if your favorite terminal here is listed as not recommended as it does not support tabs, using a multiplexer can fix this limitation.
 
 For example, you can use a multiplexer to turn the Alacritty terminal, which does not support tabs, into a fully tabbed terminal with many additional features for your terminal sessions:
 
@@ -51,7 +53,7 @@ For example, you can use a multiplexer to turn the Alacritty terminal, which doe
 
 ### Windows environments
 
-On Windows, most terminal multiplexers are not supported by default as they are designed to work on Linux systems. To work around this limitation, you can select a Linux-based terminal environment in the settings menu that is used to run the multiplexer instead. This terminal environment must be a WSL distribution installed on your local machine if you want to use multiplexers on Windows.
+On Windows, zellij and herdr can run natively if they are installed on your local machine. The other terminal multiplexers, tmux and GNU screen, are not supported natively as they are designed to work on Linux systems. To work around this limitation, you can select a Linux-based terminal environment in the settings menu that is used to run the multiplexer instead. This terminal environment must be a WSL distribution installed on your local machine if you want to use tmux or screen on Windows.
 
 ![](/images/multiplexers.png)
 
@@ -61,7 +63,7 @@ Terminal prompt tools allow you to fully customize the prompts in your shell wit
 
 ![](/images/terminal-starship.png)
 
-These prompts require installation on the remote system you access. When you enable a terminal prompt in the settings menu, XPipe will automatically download and install it on the system you connect to, granted that you marked the connection category to allow these kinds of modifications to a system. XPipe will also automatically set up the specified configuration on the remote system so that all your prompts are configured uniformly.
+These prompts require installation on the remote system you access. When you enable a terminal prompt in the settings menu, XPipe will automatically download and install it on the system you connect to. XPipe will also automatically set up the specified configuration on the remote system so that all your prompts are configured uniformly. If you don't want these kinds of modifications for certain systems, you can enable the `Disable scripts` option in the configuration of their connection category, which also disables terminal prompts.
 
 ### Configuration
 
@@ -85,7 +87,10 @@ These split views are only supported in certain terminal configurations:
 - Windows Terminal
 - Kitty
 - Wezterm
-- Any other terminals with zellij or tmux configured as the multiplexer
+- Rex on macOS
+- Any other terminals with zellij, tmux, or herdr configured as the multiplexer
+
+Note that if you have a multiplexer configured and the `Prefer to open new tabs` setting enabled, the multiplexer determines whether split views are supported. In that case, GNU screen does not support split views, even when used in one of the terminals listed above.
 
 To use the split-view functionality, switch to [batch mode](/guide/hub#batch-mode) and select the connections you want to open in the split view:
 
@@ -113,6 +118,16 @@ How to use a feature like a command broadcast depends on your individual configu
 - Wezterm [Not supported, custom script might work](https://github.com/wezterm/wezterm/discussions/1130#discussioncomment-4678096)
 - zellij: [Sync tab mode](https://zellij.dev/documentation/cli-actions#toggle-active-sync-tab)
 - tmux: `setw synchronize-panes`
+
+## Exit behaviour
+
+When your terminal session closes, you can control what happens with the exit behaviour settings in the terminal settings category:
+
+![](/images/terminal-exit.png)
+
+A normal exit is considered the case where the shell exits with code 0, and a failure when the code is != 0. A failure can, for example, be a temporary connection loss.
+
+With `Close`, the terminal is closed instantly. With `Pause`, it will ask for confirmation to close the window and also offers the `[r]` key to restart the session. With `Reconnect`, the session will automatically restart after a few seconds unless you press `[c]` to cancel it.
 
 ## Logging
 
@@ -176,7 +191,7 @@ WezTerm is a cross-platform terminal, with a good level of support for terminal 
 
 [Kitty terminal](https://sw.kovidgoyal.net/kitty/) is currently available for Linux and macOS. It is highly customizable and supports all necessary features and is recommended. It also supports split terminal views and command broadcast mode.
 
-To interact with kitty, XPipe communicates with the kitty socket interface. For that, it requires `socat` to be installed on Linux.
+To interact with kitty, XPipe communicates with the kitty socket interface directly, so no additional tools are required.
 
 ### Ghostty
 
@@ -202,7 +217,7 @@ The old version of Gnome Terminal, which is no longer the default on modern gnom
 
 ### Tabby
 
-Tabby is a cross-platform terminal. It is not recommended to be used with XPipe as it is rather unstable, prone to hang, and slow. It is supported by XPipe, but various large configurations might result in Tabby freezing. The underlying freezing issues are unlikely to be fixed as Tabby is only sparsely maintained.
+Tabby is a cross-platform terminal, which is supported by XPipe on Windows and macOS. It is not recommended to be used with XPipe as it is rather unstable, prone to hang, and slow. It is supported by XPipe, but various large configurations might result in Tabby freezing. The underlying freezing issues are unlikely to be fixed as Tabby is only sparsely maintained.
 
 ### Waveterm
 
@@ -218,4 +233,4 @@ Foot is a terminal that offers good rendering performance but is kept basic in t
 
 ### Custom command
 
-If you are using a terminal that is not currently supported by XPipe, you can still launch it by specifying a custom command. XPipe will call the terminal command with a command to run a script file, so you don't have to configure anything. The only thing you need is to provide a command in the form of for example `myterminal --tab -- $CMD`. This will get resolved by XPipe it to something like `myterminal --tab -- bash -c <script file>.sh`.
+If you are using a terminal that is not currently supported by XPipe, you can still launch it by specifying a custom command. XPipe will create a launcher script file for your terminal to execute, so you don't have to configure anything. The only thing you need is to provide a command in the form of for example `myterminal --tab -- $CMD`. XPipe will replace `$CMD` with the quoted path of the launcher script, resulting in something like `myterminal --tab -- "<script file>.sh"`. If your command does not contain `$CMD`, the script path is appended at the end.

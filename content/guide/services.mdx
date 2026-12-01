@@ -37,7 +37,7 @@ You can also add service entries for hosts that are not added to XPipe or do not
 
 ![](/images/service-direct.png)
 
-The first optional property is the service type. This one controls how the service should be treated and opened. If this is set to unknown, only the tunnel will be established. If it is set to HTTP/HTTPS, a browser will automatically open the service at the location. The configuration can also include an additional URL path if you don't want to open the root path `/`.
+The first optional property is the service protocol type. This one controls how the service should be treated and opened. If this is set to `Undefined`, only the tunnel will be established. If it is set to HTTP/HTTPS, a browser will automatically open the service at the location. The configuration can also include an additional URL path if you don't want to open the root path `/`.
 
 If tunneling is enabled, the second optional property is the local service port. If this is left empty, XPipe will choose a random free port on your local system. If you want to tunnel it to a fixed local port, you can do that by specifying the fixed local port.
 
@@ -49,5 +49,5 @@ Many integrations, for example docker, support automatically adding all availabl
 
 ![](/images/services.png)
 
-They just work as normal services and are automatically updated on refresh. To detect services for a container, click on the `Add services` button for the container entry.
+They just work as normal services and are automatically updated on refresh. To detect services for a container, click on the `Refresh services` button for the container entry.
 

@@ -13,7 +13,7 @@ XPipe supports connecting to and managing your podman containers on any local or
 
 ## Daemon
 
-Podman is daemonless, so on Linux there is no service that has to be running for the integration to work. On Windows and macOS, podman containers run inside a podman machine VM, which has to be started first with `podman machine start`. Since podman is designed to be rootless, you won't need to worry about root permissions as with most other container integrations.
+Podman is daemonless, so on Linux there is no service that has to be running for the integration to work. On Windows and macOS, podman containers run inside a podman machine VM, which has to be started first with `podman machine start`. Since podman is designed to be rootless, you usually won't need to worry about root permissions as with most other container integrations. The only exception are quadlets running as system-level systemd services, see below.
 
 ## Quadlets
 
@@ -23,4 +23,6 @@ The podman integration supports [quadlets](https://podman-desktop.io/blog/podman
 
 Podman containers are not automatically removed from XPipe upon refresh if they no longer exist as quadlets often destroy and recreate associated containers. A container shown as removed might become available again if the associated systemd service has started up.
 
-A quadlet that is stopped or restarted in XPipe will automatically stop or restart the associated systemd service instead of the container itself. This guarantees that the state of the container and service is properly updated.
+A quadlet that is restarted in XPipe will automatically restart the associated systemd service instead of the container itself. This guarantees that the state of the container and service is properly updated. Stopping or killing a quadlet container in XPipe will however act on the container directly and not stop the systemd service.
+
+If the quadlet is a system-level systemd service instead of a user service, managing the service requires root permissions. XPipe will prompt you for your sudo password in that case if you are not logged in as root.

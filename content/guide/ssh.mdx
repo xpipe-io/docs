@@ -23,7 +23,7 @@ If you are using something like tailscale or netbird, see the [tailscale docs](/
 
 If most of your servers are hosted at a supported cloud provider like [aws](/guide/aws) or [Hetzner](/guide/hcloud), see the respective docs.
 
-If you want to add devices in your network, see the network scan feature at `New` -> `Network scan`.
+If you want to add devices in your network, see the network scan feature at `New` -> `Local network scan ...`.
 
 In any other case, you can add new SSH connections at `New` -> `Remote host`.
 
@@ -73,7 +73,7 @@ To work around these cases, you can explicitly designate a system as such:
 
 ![](/images/ssh-limited.png)
 
-When this setting is enabled, XPipe will not attempt to identify the shell type and launch the shell as-is. This allows you to open the connection without errors, but many features, e.g., the file browser, scripting, subconnections, and more, will not be supported for this connection.
+When this setting is enabled, XPipe will not attempt to identify the shell type and launch the shell as-is. This allows you to open the connection without errors, but many features, e.g., scripting, subconnections, and more, will not be supported for this connection. The file browser will use an [SFTP session](#sftp-sessions) instead of a shell-based session, provided that the system supports SFTP.
 
 ### Connection timeout
 
@@ -94,11 +94,11 @@ When this option is enabled, the SSH connection will be started with X11 forward
 
 #### X11 on Windows [!toc]
 
-XPipe allows you to use the WSL2 X11 capabilities for your SSH connection. The only thing you need for this is a [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install) distribution installed on your local system. XPipe will automatically choose a compatible installed distribution if possible, but you can also use another one in the settings menu:
+On Windows, you can choose which X11 server to use with the `X11 server` setting in the settings menu. By default, XPipe uses the WSL2 X11 capabilities for your SSH connection if a [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install) distribution is installed on your local system. XPipe will automatically choose a compatible installed distribution if possible, but you can also use another one:
 
 ![](/images/ssh-x11-settings.png)
 
-This means that you don't need to install a separate X11 server on Windows. However, if you are using one already, XPipe will detect and use the currently running X11 server.
+This means that you don't need to install a separate X11 server on Windows. Alternatively, you can choose the `Custom command` option and specify a command to launch any other local X11 server of your choice. In any case, if an X11 server is already running, XPipe will detect and use the currently running X11 server.
 
 #### X11 connections as desktops [!toc]
 
@@ -254,7 +254,9 @@ If you have VSCode installed on your system, you can also use XPipe to launch th
 
 ![](/images/ssh-menu.png)
 
-This option will show up if VSCode is installed and the SSH connection can be launched with VSCode. All SSH config connections can be launched in VSCode. For other connections defined in XPipe itself, the VSCode feature only supports password authentication. If you are using normal SSH connections with key-based authentication, this option will not show up by default. As a workaround, you can define the connection in your local SSH config and then add that config to XPipe.
+This option will show up if VSCode is installed and the SSH connection can be launched with VSCode. SSH config connections can be launched in VSCode if they are defined in your default user SSH config file `~/.ssh/config`. For other connections defined in XPipe itself, XPipe will add a generated host entry to your user SSH config file, including the configured authentication options, so both password and key-based authentication are supported.
+
+The same functionality is also available for other VSCode-based editors with remote SSH support, namely VSCode Insiders, Cursor, Windsurf, Kiro, Trae, VSCodium, and Antigravity.
 
 ## Windows SSH servers
 

@@ -22,7 +22,9 @@ There are a couple of HTTP requests that XPipe itself sends to `https://api.xpip
 - Issue reports
 - Vault sync to the specified sync repository
 
-By default, XPipe will use the system proxy config for those requests if you have a proxy already configured in your local OS settings and your proxy does not additionally require authentication. If it does, or you want to specify a custom proxy within XPipe, you can do so in the settings menu:
+On startup, XPipe will automatically detect a system proxy from the `HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY` environment variables. On Windows, it will also detect a proxy configured in the Windows proxy settings. Any credentials included in the proxy URL, e.g. `http://user:pass@host:port`, are also used. A detected proxy is then added as a `System proxy` connection entry and selected as the proxy for those requests. Proxies configured in the desktop environment settings on Linux or in the macOS system settings are not detected.
+
+If no proxy is detected, or you want to specify a custom proxy within XPipe, you can do so in the settings menu:
 
 ![](/images/proxy-settings.png)
 

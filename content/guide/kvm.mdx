@@ -78,7 +78,7 @@ Once set up, you can enter this serial console in the connection context menu fo
 
 ## VNC access
 
-KVM VMs support VNC, assuming that the domain configuration includes a VNC display. If you click on `Enable VNC access` in a VM context menu, you will either get a VNC connection entry or an error message about VNC not being configured yet.
+KVM VMs support VNC, assuming that the domain configuration includes a VNC display. If you click on `Add VNC connection` in a VM context menu, you will either get a VNC connection entry or an error message about VNC not being configured yet.
 
 To add a VNC display, add the following entry under the `<devices>` node:
 
@@ -89,3 +89,7 @@ To add a VNC display, add the following entry under the `<devices>` node:
 ```
 
 You can also change the node parameters to use a fixed port instead of an automatically assigned one. The keymap can also be changed if you want to use a different keyboard layout.
+
+## SPICE access
+
+If the domain configuration includes a SPICE display, you can also use the `Open SPICE session` action in a VM context menu. This will launch your configured SPICE client, e.g. `remote-viewer` from virt-viewer, or a custom command. The client connects directly to the SPICE port on the hypervisor host address, so the SPICE display has to listen on an address that is reachable from your local machine.

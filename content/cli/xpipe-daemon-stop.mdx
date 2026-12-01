@@ -5,7 +5,7 @@ description: Stops the XPipe daemon if it is running
 
 ## Synopsis
 
-**xpipe daemon stop** [**-f**] [**--port**=_&lt;port>_]
+**xpipe daemon stop** [**-f**] [**-w**] [**--port**=_&lt;port>_]
 
 
 ## Description
@@ -17,6 +17,9 @@ Stops the XPipe daemon if it is running.
 
 **-f**, **--force**::
   Attempts to forcefully kill the running xpipe daemon process. Note that if this option is specified, the daemon process will be killed instantly and no attempt at a graceful shutdown is made.
+
+**-w**, **--wait**::
+  Wait until the daemon is fully shut down
 
 **--port**=_&lt;port>_::
   The HTTP server port

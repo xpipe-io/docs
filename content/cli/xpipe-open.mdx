@@ -25,3 +25,4 @@ Opens the XPipe application
 ## Arguments
 
 [_&lt;input>_...]::
+  Inputs that are passed to the daemon to open. This can be a supported launcher URL like `xpipe://` or a local file system path, which will be opened in the file browser. For files, the parent directory is opened. Arguments of the form `-D<name>=<value>` or `-P<name>=<value>` are not treated as inputs but are instead passed to the daemon as properties when it is started.

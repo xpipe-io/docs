@@ -3,8 +3,34 @@ title: Network devices
 description: Accessing low-level network devices
 ---
 
-{/* TODO: Introduction */}
+## Introduction
 
-## Arista EOS
+XPipe supports connecting to network devices like switches and routers that run a supported network operating system. Currently supported are:
+- Cisco IOS
+- Cisco IOS XE
+- Cisco NX-OS
+- Juniper Junos OS
 
-{/* TODO */}
+You can add a network device like any other system via an [SSH connection](/guide/ssh). When connecting, XPipe will automatically detect the device type. You can then use the connection to open a terminal session on the device as normal.
+
+<Callout type="info">Managing the network ports of Cisco and Juniper devices requires the Professional plan. Opening normal terminal sessions to these devices is possible without it.</Callout>
+
+## Network ports
+
+To manage the network ports of a device, you can [search for available connections](/guide/connection-search) on the added device connection. This will add a `Network ports` entry that lists all ports of the device together with their current state.
+
+For individual ports, you can use the following actions:
+- `Enable port`: Enables a disabled port
+- `Shut down port`: Disables the port
+- `Reset port`: Disables and then enables the port again
+- `Show status`: Shows the detailed status of the port. From there, you can also clear the port counters
+
+Enabling, shutting down, and resetting ports also works for multiple ports at once in [batch mode](/guide/hub#batch-mode).
+
+For the `Network ports` entry itself, you can also restart the entire device with the `Restart` action.
+
+### Saving changes
+
+On Cisco devices, any port changes made in XPipe are applied to the running configuration of the device. To persist these changes across device restarts, you have to save them to the startup configuration with the `Commit changes` action of the `Network ports` entry, which will run `write memory` on the device.
+
+On Juniper devices, port changes are committed automatically, so there is no separate action for that.

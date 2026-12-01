@@ -60,9 +60,9 @@ XPipe also supports securely storing passwords and key files in its own vault as
 
 In case you choose to store passwords and other secrets within XPipe, all sensitive information is encrypted with either:
 - A dynamically generated vault key file (The data can then only be decrypted with that file present)
-- A custom vault user passphrase that can be set by you in the settings menu (This option is only as secure as the passphrase you choose)
+- A custom vault user passphrase that can be set by you when adding a vault user in the `Vault access` settings menu (This option is only as secure as the passphrase you choose)
 
-The detailed encryption algorithm is an AES-128 GCM block-cipher with 12 IV bytes and 128 tag bits. The encryption keys are generated with an [Argon2](https://www.rfc-editor.org/rfc/rfc9106.html). It is important that your supplied passphrase provides a high level of entropy in order to guarantee the best possible encryption.
+The detailed encryption algorithm is an AES-256 GCM block-cipher with 12 IV bytes and 128 tag bits. The encryption keys are derived with [Argon2id](https://www.rfc-editor.org/rfc/rfc9106.html). It is important that your supplied passphrase provides a high level of entropy in order to guarantee the best possible encryption.
 
 ### Prompted secrets
 
@@ -106,7 +106,7 @@ In case the program supports askpass programs that can supply passwords, as is t
 
 ## Outbound requests
 
-The XPipe application itself only sends requests to two external services under certain conditions. These requests are initiated from the XPipe application, it does not listen or respond to requests that were initiated from any external services.
+The XPipe application itself only sends requests to a few external services under certain conditions. These requests are initiated from the XPipe application, it does not listen or respond to requests that were initiated from any external services.
 
 ### Licensing
 
@@ -118,17 +118,25 @@ We offer fully offline licenses that do not require an internet connection for o
 
 To retrieve the latest updates for XPipe, an update check request is sent to `https://api.xpipe.io` on startup, which effectively just performs a lookup on the GitHub releases.
 
-These automatic update checks can be disabled in the settings menu. There are two settings for update checks, one to check for regular releases and the other to only check for security releases. To fully disable any requests, you will have to disable both.
+These automatic update checks can be configured with the `Update checks` setting in the settings menu. You can choose between standard releases, stable releases, security updates only, and disabled. Only the disabled option fully stops these requests.
 
 Note that only the check is performed automatically. Any new updates are not installed automatically and always require user confirmation.
 
+### Downloads
+
+Some features download additional files when you use them, mostly from GitHub. This includes installing XPipe updates and setting up certain tools like terminal prompts or CLI clients for integrations. These downloads are only performed once you use the respective feature.
+
 ### Error reports
 
-The second service the XPipe application communicates with is the error-tracking service Sentry. This service is used to diagnose newly introduced problems, keep track of errors, and prevent exploits. Requests are sent when an unexpected error occurs in the XPipe application, so under normal operation without any errors, no requests are sent.
+The XPipe application can also send error reports to diagnose newly introduced problems, keep track of errors, and prevent exploits. Requests are only sent when an unexpected error occurs in the XPipe application and you dismiss the shown error dialog, so under normal operation without any errors, no requests are sent.
 
-Requests are sent to `ingest.sentry.io`. These requests do not contain any personal or sensitive data and are stripped of any contextual information. They are intended to show trends of new developing errors for the latest releases, and are not intended to diagnose or troubleshoot individual error cases. The only information they contain is the local OS name/version/architecture, XPipe version, an anonymized user ID that is used to group issues, and the stack trace without any error messages or details.
+Requests are sent to `https://report.xpipe.io`, which is hosted on [Scaleway](https://www.scaleway.com) in the EU. The received reports are then forwarded to an email inbox hosted by [StartMail](https://www.startmail.com) and deleted after 90 days at the latest. For more details, see the [reporter privacy policy](/legal/reporter-privacy-policy).
 
-To account for the needs and requirements of data handling policing in enterprises, these requests can also be fully disabled in the enterprise plan.
+These automatic reports do not contain any personal or sensitive data and are stripped of any contextual information. They are intended to show trends of new developing errors for the latest releases, and are not intended to diagnose or troubleshoot individual error cases. They contain the stack trace without any error messages or details, some general information about your installation like the local OS type/name/architecture, the XPipe version and distribution type, the update channel, the used local shell type, whether you have a license, whether the API or developer mode is enabled, and an anonymous random installation ID that is used to group issues.
+
+If you choose to explicitly report an issue via the issue reporter, you can additionally choose to include the full error details, log files, your feedback, and an email address to be contacted.
+
+To account for the needs and requirements of data handling policing in enterprises, these automatic requests are fully disabled in the enterprise plan.
 
 ## Other data handling
 
