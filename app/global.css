@@ -3,50 +3,62 @@
 @import 'fumadocs-ui/css/preset.css';
 @import 'fumadocs-openapi/css/preset.css';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
+/* Neutral greys with the teal as the only accent. Each text color reaches at least 4.5:1 on every surface it's used on */
 @theme {
-    --color-fd-background: hsl(0, 0%, 98%);
-    --color-fd-foreground: hsl(0, 0%, 3.9%);
-    --color-fd-muted: hsl(220, 0%, 96.1%);
-    --color-fd-muted-foreground: hsl(0, 0%, 20.1%);
-    --color-fd-popover: hsl(0, 0%, 98%);
-    --color-fd-popover-foreground: hsl(0, 0%, 15.1%);
-    --color-fd-card: hsl(220, 0%, 100%);
-    --color-fd-card-foreground: hsl(0, 0%, 3.9%);
-    --color-fd-border: hsl(220, 0%, 75.8%);
-    --color-fd-primary: hsl(175, 90%, 25.2%);
-    --color-fd-primary-foreground: hsl(0, 0%, 98%);
-    --color-fd-secondary: hsl(220, 0%, 100%);
-    --color-fd-secondary-foreground: hsl(0, 0%, 9%);
-    --color-fd-accent: hsl(170, 0%, 94.1%);
-    --color-fd-accent-foreground: hsl(0, 0%, 9%);
-    --color-fd-ring: hsl(170, 100%, 63.9%);
+    --color-fd-background: hsl(0 0% 98%);
+    --color-fd-foreground: hsl(0 0% 3.9%);
+    --color-fd-muted: hsl(0 0% 96.1%);
+    --color-fd-muted-foreground: hsl(0 0% 33.3%);
+    --color-fd-popover: hsl(0 0% 98%);
+    --color-fd-popover-foreground: hsl(0 0% 15.1%);
+    --color-fd-card: hsl(0 0% 100%);
+    --color-fd-card-foreground: hsl(0 0% 3.9%);
+    --color-fd-border: hsl(0 0% 75.8%);
+    /* Dark enough for the active sidebar item on its tinted background */
+    --color-fd-primary: hsl(175 90% 21%);
+    --color-fd-primary-foreground: hsl(0 0% 98%);
+    --color-fd-secondary: hsl(0 0% 100%);
+    --color-fd-secondary-foreground: hsl(0 0% 9%);
+    --color-fd-accent: hsl(0 0% 94.1%);
+    --color-fd-accent-foreground: hsl(0 0% 9%);
+    --color-fd-ring: hsl(175 90% 21%);
 }
 
+/* All text uses the same slightly blue tint as the body text */
 .dark {
-    --color-fd-background: hsl(0, 0%, 0%);
-    --color-fd-foreground: hsl(220, 60%, 94.5%);
-    --color-fd-muted: hsl(170, 0%, 10%);
-    --color-fd-muted-foreground: hsl(170, 0%, 75%);
-    --color-fd-popover: hsl(220, 0%, 10%);
-    --color-fd-popover-foreground: hsl(170, 0%, 65%);
-    --color-fd-card: hsl(170, 0%, 10%);
-    --color-fd-card-foreground: hsl(170, 60%, 94.5%);
-    --color-fd-border: hsl(205, 0%, 25%);
+    --color-fd-background: hsl(0 0% 0%);
+    --color-fd-foreground: hsl(220 60% 94.5%);
+    --color-fd-muted: hsl(0 0% 10%);
+    --color-fd-muted-foreground: hsl(220 10% 75%);
+    --color-fd-popover: hsl(0 0% 10%);
+    --color-fd-popover-foreground: hsl(220 60% 94.5%);
+    --color-fd-card: hsl(0 0% 10%);
+    --color-fd-card-foreground: hsl(220 60% 94.5%);
+    --color-fd-border: hsl(0 0% 25%);
     --color-fd-primary: hsl(170 65% 50%);
     --color-fd-primary-foreground: hsl(0 0% 9%);
-    --color-fd-secondary: hsl(170 0% 20%);
-    --color-fd-secondary-foreground: hsl(170 80% 90%);
-    --color-fd-accent: hsla(170 0% 20%);
-    --color-fd-accent-foreground: hsl(170 80% 90%);
+    --color-fd-secondary: hsl(0 0% 20%);
+    --color-fd-secondary-foreground: hsl(220 60% 94.5%);
+    --color-fd-accent: hsl(0 0% 20%);
+    --color-fd-accent-foreground: hsl(220 60% 94.5%);
     --color-fd-ring: hsl(170 100% 85%);
 }
 
 #nd-page a {
     @apply font-normal decoration-1;
+}
+
+/* Screenshots get rounded corners, a hairline border, and a soft shadow so they blend into the page.
+   The zoomed view of an image renders outside the article and stays unstyled */
+#nd-page .prose img {
+    border: 1px solid var(--color-fd-border);
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
+}
+
+/* Long unbroken text like SSH tunnel syntax or bare URLs would otherwise widen the whole page on mobile, code blocks scroll instead */
+#nd-page .prose :not(pre) > code, #nd-page .prose a {
+    overflow-wrap: anywhere;
 }
 
 .video-wrapper {
@@ -64,21 +76,123 @@
     height: 100%;
 }
 
+:root {
+    --xp-page-color: white;
+    --xp-layout-tint: #3331;
+    --xp-sidebar-color: #e4e7ebee;
+}
+
+.dark {
+    --xp-page-color: black;
+    --xp-layout-tint: #3462;
+    --xp-sidebar-color: #181b21ee;
+}
+
 body {
-    @apply bg-white dark:bg-black;
+    background-color: var(--xp-page-color);
     @apply bg-[url('/images/background-right.png')] bg-[position:right] bg-no-repeat bg-repeat-y md:bg-[url('/images/background-left.png'),_url('/images/background-right.png')] md:bg-[position:left,_right];
+    /* The background images stay in place while the content scrolls */
+    background-attachment: fixed;
 }
 
 #nd-docs-layout {
-    @apply bg-[#3331] dark:bg-[#3462];
+    background-color: var(--xp-layout-tint);
+    /* Wider than the default 97rem, so that on large screens there's less empty space left of the sidebar */
+    --fd-layout-width: 110rem;
 }
 
 #nd-sidebar {
-    @apply bg-[#fffb] dark:bg-[#101215ee];
+    background-color: var(--xp-sidebar-color);
 }
 
+/* Darker muted text for the sidebar entries in light mode, as the frame color is darker than the content */
+html:not(.dark) :is(#nd-sidebar, #nd-sidebar-mobile) {
+    --color-fd-muted-foreground: hsl(0 0% 26%);
+}
+
+/* Spacious-style content card and header blur for the classic docs layout, from tablet width up */
+@media (width >= 48rem) {
+    /* The docked sidebar shows the frame color the card casts around itself, and the card border replaces its border.
+       When collapsed, it floats over the content on hover and keeps its background */
+    #nd-sidebar[data-collapsed='false'] {
+        background-color: transparent;
+        border-inline-end-width: 0;
+    }
+
+    /* Without a docked sidebar, keep the card away from the window edge */
+    #nd-docs-layout:has(#nd-sidebar[data-collapsed='true'])::before {
+        margin-inline-start: 0.5rem;
+    }
+
+    #nd-docs-layout:has(#nd-sidebar[data-collapsed='true'])::after {
+        margin-inline-start: calc(0.5rem + 1px);
+    }
+
+    /* Rounded card around the content and table of contents columns, it's a grid item spanning all rows.
+       Its inside stays transparent to show the background image, and the huge solid shadow paints the sidebar
+       color everywhere outside of it, so the frame, rounded corners, and docked sidebar are one surface */
+    #nd-docs-layout::before {
+        content: '';
+        grid-row: 1 / -1;
+        grid-column: 3 / -1;
+        margin: 0.5rem 0.5rem 0.5rem 0;
+        border: 1px solid var(--color-fd-border);
+        border-radius: 1rem;
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 0 0 100vmax var(--xp-sidebar-color);
+        pointer-events: none;
+    }
+
+    /* Header strip at the top of the card that blurs and fades out the content scrolling under it */
+    #nd-docs-layout::after {
+        content: '';
+        grid-row: 1 / -1;
+        grid-column: 3 / -1;
+        align-self: start;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        height: 3rem;
+        margin: calc(0.5rem + 1px) calc(0.5rem + 1px) 0 1px;
+        border-radius: 1rem 1rem 0 0;
+        /* The same color the card shows, the layout tint over the page color */
+        background-color: var(--xp-page-color);
+        background-image: linear-gradient(var(--xp-layout-tint), var(--xp-layout-tint));
+        backdrop-filter: blur(8px);
+        mask-image: linear-gradient(to bottom, black 30%, transparent);
+        pointer-events: none;
+    }
+}
+
+/* Section headings */
 #nd-sidebar p {
     @apply mb-1 pl-1;
+    color: var(--color-fd-foreground);
+    font-weight: 500;
+}
+
+/* Sidebar sections: every top-level folder of the sidebar tree, the direct children of the tree inside the scroll
+   viewport, is a section (Getting started, Guide, ...) with its subgroups nested inside. Applies to the desktop
+   sidebar and the mobile drawer */
+:is(#nd-sidebar, #nd-sidebar-mobile) [data-id$='viewport'] > div > div + div {
+    margin-top: 1.5rem;
+}
+
+/* Section titles look like headings */
+:is(#nd-sidebar, #nd-sidebar-mobile) [data-id$='viewport'] > div > div > :first-child {
+    @apply py-1;
+    color: var(--color-fd-foreground);
+    font-weight: 500;
+}
+
+/* All sections except the last one, Reference, are always open: their meta.json sets defaultOpen, and their toggle
+   is disabled here. "collapsible": false would be the built-in way, but fumadocs then renders the title with an
+   invalid className, which causes a React error */
+:is(#nd-sidebar, #nd-sidebar-mobile) [data-id$='viewport'] > div > div:not(:last-child) > button {
+    pointer-events: none;
+
+    & > svg {
+        display: none;
+    }
 }
 
 #nd-sidebar a {
@@ -103,14 +217,15 @@ body {
     @apply ms-auto;
 }
 
+/* Badges like the API method names, in the accent teal at full opacity for legibility */
+#nd-sidebar span.text-xs {
+    color: var(--color-fd-primary) !important;
+}
+
 h1, h2, h3, h4, h5, h6 {
-    @apply text-teal-700 dark:text-teal-400;
+    color: var(--color-fd-primary);
 }
 
 button[type=submit], button[type=button][role=combobox] {
     @apply dark:bg-teal-900 bg-teal-100 border border-teal-300 dark:border-teal-600 dark:text-white text-gray-900 cursor-pointer opacity-80;
-}
-
-#nd-sidebar span.text-xs {
-    @apply !text-teal-700 dark:!text-teal-300 opacity-80;
 }

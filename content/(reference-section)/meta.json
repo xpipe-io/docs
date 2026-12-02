@@ -1,0 +1,12 @@
+{
+  "title": "Reference",
+  "defaultOpen": false,
+  "pages": [
+    "troubleshoot",
+    "reference/security",
+    "reference/directories",
+    "reference/enterprise",
+    "cli",
+    "legal"
+  ]
+}

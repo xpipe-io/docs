@@ -10,5 +10,8 @@ export const OpenAPIPage = createOpenAPIPage({
             dark: 'vesper',
             light: 'vitesse-light',
         },
+        // Only emit color variables like fumadocs' own code blocks, otherwise the light theme's colors are set
+        // inline and override the dark theme
+        defaultColor: false,
     }),
 });

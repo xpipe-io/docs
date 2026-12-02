@@ -1,0 +1,11 @@
+{
+  "title": "Integrations",
+  "defaultOpen": true,
+  "pages": [
+    "../guide/(remote-access)",
+    "../guide/(virtualization)",
+    "../guide/(containers)",
+    "../guide/(cloud)",
+    "../guide/(networks)"
+  ]
+}

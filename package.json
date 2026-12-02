@@ -13,10 +13,10 @@
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",
-    "fumadocs-core": "16.19.8",
+    "fumadocs-core": "16.19.7",
     "fumadocs-mdx": "15.6.4",
-    "fumadocs-openapi": "12.6.8",
-    "fumadocs-ui": "16.19.8",
+    "fumadocs-openapi": "12.6.7",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@16.19.7",
     "next": "16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -24,12 +24,12 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@types/node": "^26.6.7",
+    "@types/react": "^19.3.1",
     "@types/react-dom": "^19.3.0",
     "github-slugger": "^2.0.0",
     "next-validate-link": "^1.6.7",
-    "postcss": "^8.5.34",
+    "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
   }

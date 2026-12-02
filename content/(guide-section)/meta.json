@@ -1,0 +1,13 @@
+{
+  "title": "Guide",
+  "defaultOpen": true,
+  "pages": [
+    "../guide/hub",
+    "../guide/connection-search",
+    "../guide/file-browser",
+    "../guide/terminals",
+    "../guide/(connection-setup)",
+    "../guide/(workflows)",
+    "../guide/(data-and-teams)"
+  ]
+}

@@ -1,10 +1,30 @@
 import { createMDX } from 'fumadocs-mdx/next';
+import { execSync } from 'node:child_process';
 
 const withMDX = createMDX();
+
+/**
+ * The git branch the docs are built from: Vercel provides it for deployments, local builds ask git
+ */
+function currentBranch() {
+    if (process.env.VERCEL_GIT_COMMIT_REF) {
+        return process.env.VERCEL_GIT_COMMIT_REF;
+    }
+
+    try {
+        return execSync('git rev-parse --abbrev-ref HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    } catch {
+        return '';
+    }
+}
 
 /** @type {import('next').NextConfig} */
 const config = {
     reactStrictMode: true,
+    env: {
+        // Inlined at build time, e.g. to label the PTB docs
+        DOCS_BRANCH: currentBranch(),
+    },
     async rewrites() {
         // Markdown versions of pages for AI agents, served by app/llms.mdx
         return [

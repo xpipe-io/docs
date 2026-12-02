@@ -1,0 +1,4 @@
+{
+  "title": "Virtualization",
+  "pages": ["proxmox", "kvm", "vmware", "hyperv", "lxc"]
+}

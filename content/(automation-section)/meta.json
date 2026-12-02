@@ -1,0 +1,5 @@
+{
+  "title": "Automation",
+  "defaultOpen": true,
+  "pages": ["../guide/connection-launch", "../guide/actions", "../api", "../guide/python-api"]
+}

@@ -28,6 +28,7 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
   // Markdown version served by app/llms.mdx, the root page is at /index.md
   const markdownUrl = page.url === '/' ? '/index.md' : `${page.url}.md`;
   const githubPath = `content/${page.path}`;
+  const githubUrl = `https://github.com/xpipe-io/docs/blob/master/${encodeURI(githubPath)}`;
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}
@@ -42,12 +43,9 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
     }}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-      <div className="flex flex-row gap-2 items-center border-b pb-6">
+      <div className="flex flex-row flex-wrap gap-2 items-center border-b pb-6">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
-        <ViewOptionsPopover
-          markdownUrl={markdownUrl}
-          githubUrl={`https://github.com/xpipe-io/docs/blob/master/${encodeURI(githubPath)}`}
-        />
+        <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
       </div>
       <DocsBody>
         <MDX components={{

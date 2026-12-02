@@ -1,0 +1,4 @@
+{
+  "title": "Remote access",
+  "pages": ["ssh", "ssh-auth", "rdp", "vnc", "pssession", "serial", "network-devices"]
+}

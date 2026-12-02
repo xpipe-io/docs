@@ -1,6 +1,7 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import Logo from '@/public/logo.svg';
 import Image from 'next/image';
+import { isPtb } from '@/lib/branch';
 
 /**
  * Shared layout options, used by the docs layout in app/layout.tsx
@@ -16,7 +17,7 @@ export function baseOptions(): BaseLayoutProps {
                         className="w-[20px] md:w-[22px] block"
                         aria-label="XPipe"
                     />
-                    <span className="font-medium text-[15px]">XPipe Documentation</span>
+                    <span className="font-medium text-[15px]">{isPtb ? 'XPipe PTB' : 'XPipe'}</span>
                 </>
             ),
             enabled: true,
