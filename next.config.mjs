@@ -21,6 +21,8 @@ function currentBranch() {
 /** @type {import('next').NextConfig} */
 const config = {
     reactStrictMode: true,
+    // Don't let next dev generate an AGENTS.md with instructions for AI coding agents
+    agentRules: false,
     env: {
         // Inlined at build time, e.g. to label the PTB docs
         DOCS_BRANCH: currentBranch(),

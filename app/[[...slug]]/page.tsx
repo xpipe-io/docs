@@ -14,6 +14,7 @@ import type {Metadata} from "next";
 import {ImageZoom} from "fumadocs-ui/components/image-zoom";
 import {Step, Steps} from "fumadocs-ui/components/steps";
 import type {ComponentProps} from "react";
+import { branch } from '@/lib/branch';
 
 export default async function Page(props: PageProps<'/[[...slug]]'>) {
   const params = await props.params;
@@ -27,8 +28,9 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
   const MDX = page.data.body;
   // Markdown version served by app/llms.mdx, the root page is at /index.md
   const markdownUrl = page.url === '/' ? '/index.md' : `${page.url}.md`;
+  // GitHub links point to the branch the docs are built from, e.g. ptb for the PTB docs
   const githubPath = `content/${page.path}`;
-  const githubUrl = `https://github.com/xpipe-io/docs/blob/master/${encodeURI(githubPath)}`;
+  const githubUrl = `https://github.com/xpipe-io/docs/blob/${branch}/${encodeURI(githubPath)}`;
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}
@@ -38,7 +40,7 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
               }} editOnGithub={{
       owner: 'xpipe-io',
       repo: 'docs',
-      sha: 'master',
+      sha: branch,
       path: githubPath,
     }}>
       <DocsTitle>{page.data.title}</DocsTitle>
