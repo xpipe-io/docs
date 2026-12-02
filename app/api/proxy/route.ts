@@ -1,5 +1,6 @@
 import { openapi } from '@/lib/openapi';
 
-export const { GET, HEAD, PUT, POST, PATCH, DELETE } = openapi.createProxy({
+// The playground sends every request to the proxy as POST
+export const { POST } = openapi.createProxy({
     allowedOrigins: ['http://localhost:21721', 'http://localhost:21722'],
 });

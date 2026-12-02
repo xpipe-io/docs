@@ -2,6 +2,9 @@
   "name": "xpipe-docs",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=24.14.0"
+  },
   "scripts": {
     "build": "next build",
     "dev": "next dev",
@@ -9,27 +12,25 @@
     "postinstall": "fumadocs-mdx"
   },
   "dependencies": {
-    "@vercel/analytics": "1.6.1",
-    "fumadocs-core": "16.4.2",
-    "fumadocs-mdx": "14.2.4",
-    "fumadocs-openapi": "10.2.3",
-    "fumadocs-ui": "16.4.2",
-    "lucide-react": "^0.562.0",
-    "next": "16.1.1",
-    "next-validate-link": "^1.6.7",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "@vercel/analytics": "2.0.1",
+    "fumadocs-core": "16.19.8",
+    "fumadocs-mdx": "15.6.4",
+    "fumadocs-openapi": "12.6.8",
+    "fumadocs-ui": "16.19.8",
+    "next": "16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.18",
-    "@types/mdx": "^2.0.13",
-    "@types/node": "^24.10.2",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
-    "eslint": "^9.39.2",
-    "eslint-config-next": "16.1.1",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^4.1.18",
-    "typescript": "^5.9.3"
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "github-slugger": "^2.0.0",
+    "next-validate-link": "^1.6.7",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
   }
 }

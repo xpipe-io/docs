@@ -1,12 +1,11 @@
-
 import { docs } from 'fumadocs-mdx:collections/server';
 import { loader } from 'fumadocs-core/source';
-import { openapiPlugin } from 'fumadocs-openapi/server';
+import { openapi } from '@/lib/openapi';
 
 export const source = loader(
     {
         source: docs.toFumadocsSource(),
         baseUrl: '/',
-        plugins: [openapiPlugin()],
+        plugins: [openapi.loaderPlugin()],
     },
 );

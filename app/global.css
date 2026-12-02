@@ -93,6 +93,16 @@ body {
     @apply py-1 pl-1;
 }
 
+/* Sidebar footer bar: keep the icon links evenly padded, as the link rule above would shift them */
+#nd-sidebar div:has(> [data-theme-toggle]) > a {
+    @apply p-1.5;
+}
+
+/* Sidebar footer bar: center the icon links in the space left of the theme switch, which has its own auto margin */
+#nd-sidebar div:has(> [data-theme-toggle]) > :first-child {
+    @apply ms-auto;
+}
+
 h1, h2, h3, h4, h5, h6 {
     @apply text-teal-700 dark:text-teal-400;
 }

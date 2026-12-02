@@ -1,4 +1,4 @@
-import type { Metadata } from 'next/types';
+import type { Metadata } from 'next';
 
 export function createMetadata(override: Metadata): Metadata {
     return {

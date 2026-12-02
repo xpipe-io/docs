@@ -5,22 +5,16 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
     reactStrictMode: true,
-    async headers() {
+    async rewrites() {
+        // Markdown versions of pages for AI agents, served by app/llms.mdx
         return [
             {
-                source: "/api/:path",
-                headers: [
-                    {key: "Access-Control-Allow-Credentials", value: "true"},
-                    {key: "Access-Control-Allow-Origin", value: "http://localhost:21721, http://localhost:21722" },
-                    {key: "Access-Control-Allow-Methods", value: "*"},
-                    {
-                        key: "Access-Control-Allow-Headers",
-                        value: "*"
-                    },
-                ]
-            }
-        ]
-    }
+                // Paths already rewritten to llms.mdx must not match again, as the docs are at the root
+                source: '/:path((?!llms\\.mdx/).*)\\.md',
+                destination: '/llms.mdx/:path.md',
+            },
+        ];
+    },
 };
 
 export default withMDX(config);

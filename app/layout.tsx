@@ -1,15 +1,13 @@
 import './global.css';
-import { RootProvider } from 'fumadocs-ui/provider/base';
+import { RootProvider } from 'fumadocs-ui/provider/next';
+import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { Inter } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import {DocsLayout} from "fumadocs-ui/layouts/docs";
-import {source} from "@/lib/source";
-import {baseOptions} from "@/app/layout.config";
-import { Analytics } from "@vercel/analytics/react";
-import {Viewport} from "next";
+import { Analytics } from '@vercel/analytics/next';
+import { source } from '@/lib/source';
+import { baseOptions } from '@/lib/layout.shared';
 import { baseUrl, createMetadata } from '@/lib/metadata';
-import {Metadata} from "next/types";
-import {NextProvider} from "fumadocs-core/framework/next";
 
 const inter = Inter({
   subsets: ['latin'],
@@ -36,13 +34,11 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={inter.className} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
-      <NextProvider>
         <RootProvider>
-            <DocsLayout tree={source.pageTree} {...baseOptions}>
-                {children}
-            </DocsLayout>
+          <DocsLayout tree={source.getPageTree()} {...baseOptions()}>
+            {children}
+          </DocsLayout>
         </RootProvider>
-      </NextProvider>
         <Analytics />
       </body>
     </html>

@@ -6,22 +6,28 @@ import {
   DocsDescription,
   DocsTitle,
 } from 'fumadocs-ui/page';
+import { MarkdownCopyButton, ViewOptionsPopover } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { Callout } from 'fumadocs-ui/components/callout';
-import {Metadata} from "next/types";
-import NotFound from "next/dist/client/components/builtin/not-found";
+import type {Metadata} from "next";
 import {ImageZoom} from "fumadocs-ui/components/image-zoom";
 import {Step, Steps} from "fumadocs-ui/components/steps";
+import type {ComponentProps} from "react";
 
 export default async function Page(props: PageProps<'/[[...slug]]'>) {
   const params = await props.params;
   const page = source.getPage(params.slug);
-  if (!page) return (<NotFound />)
+  if (!page) notFound();
 
-    const { APIPage } = await import('@/components/api-page');
+  const { OpenAPIPage } = await import('@/components/api-page');
+  // Loads the documents referenced by generated API pages, so they don't have to be fetched on the client
+  const { preloaded } = await openapi.preloadOpenAPIPage(page);
 
   const MDX = page.data.body;
+  // Markdown version served by app/llms.mdx, the root page is at /index.md
+  const markdownUrl = page.url === '/' ? '/index.md' : `${page.url}.md`;
+  const githubPath = `content/${page.path}`;
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}
@@ -32,10 +38,17 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
       owner: 'xpipe-io',
       repo: 'docs',
       sha: 'master',
-      path: `content/${page.path}`,
+      path: githubPath,
     }}>
       <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription>{page.data.description}</DocsDescription>
+      <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
+      <div className="flex flex-row gap-2 items-center border-b pb-6">
+        <MarkdownCopyButton markdownUrl={markdownUrl} />
+        <ViewOptionsPopover
+          markdownUrl={markdownUrl}
+          githubUrl={`https://github.com/xpipe-io/docs/blob/master/${encodeURI(githubPath)}`}
+        />
+      </div>
       <DocsBody>
         <MDX components={{
             ...defaultMdxComponents,
@@ -43,7 +56,8 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
             Callout,
             Step,
             Steps,
-            APIPage }} />
+            OpenAPIPage: (props: ComponentProps<typeof OpenAPIPage>) => <OpenAPIPage {...props} preloaded={preloaded} />,
+        }} />
       </DocsBody>
     </DocsPage>
   );
