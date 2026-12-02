@@ -10,6 +10,10 @@ description: >
   If an equivalent store already exists, no new one will be added and the
   existing one's ID will be returned.
 
+  If a store of the same type with the same name (case insensitive) already
+  exists in the target category, that store's data will be replaced with the new
+  data and its ID will be returned.
+
 
   For details on the JSON schema of a connection type, take a look at the
   existing vault data of other connections.
@@ -29,6 +33,10 @@ _openapi:
 
           If an equivalent store already exists, no new one will be added and
           the existing one's ID will be returned.
+
+          If a store of the same type with the same name (case insensitive)
+          already exists in the target category, that store's data will be
+          replaced with the new data and its ID will be returned.
 
 
           For details on the JSON schema of a connection type, take a look at

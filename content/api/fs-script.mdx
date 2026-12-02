@@ -2,7 +2,9 @@
 title: Write blob to a shell script
 description: >
   Creates a shell script in the temporary directory of the file system that is
-  access through the shell connection.
+  accessed through the shell connection.
+
+  The shell session has to be started first via /shell/start.
 
 
   This can be used to run more complex commands on remote systems.
@@ -15,7 +17,9 @@ _openapi:
     contents:
       - content: >
           Creates a shell script in the temporary directory of the file system
-          that is access through the shell connection.
+          that is accessed through the shell connection.
+
+          The shell session has to be started first via /shell/start.
 
 
           This can be used to run more complex commands on remote systems.
