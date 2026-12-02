@@ -8,7 +8,7 @@ export function createMetadata(override: Metadata): Metadata {
             description: override.description ?? undefined,
             url: 'https://docs.xpipe.io',
             images: 'https://docs.xpipe.io/images/social.png',
-            siteName: 'XPipe Docs',
+            siteName: 'XPipe',
             ...override.openGraph,
         },
         twitter: {

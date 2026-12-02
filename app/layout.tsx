@@ -22,8 +22,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = createMetadata({
     title: {
-        template: '%s | XPipe Docs',
-        default: 'XPipe Docs',
+        template: '%s | XPipe',
+        default: 'XPipe',
     },
     description: 'Your entire server infrastructure at your fingertips',
     metadataBase: baseUrl,
