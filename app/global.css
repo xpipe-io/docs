@@ -3,6 +3,12 @@
 @import 'fumadocs-ui/css/preset.css';
 @import 'fumadocs-openapi/css/preset.css';
 
+/* Geist and JetBrains Mono like fumadocs.dev, loaded in app/layout.tsx */
+@theme inline {
+    --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
 /* Neutral greys with the teal as the only accent. Each text color reaches at least 4.5:1 on every surface it's used on */
 @theme {
     --color-fd-background: hsl(0 0% 98%);
@@ -205,6 +211,21 @@ html:not(.dark) :is(#nd-sidebar, #nd-sidebar-mobile) {
 
 #nd-sidebar button.flex-row {
     @apply py-1 pl-1;
+}
+
+/* Theme switch: one button toggling between both icons. Hovering highlights the icon of the theme a click switches to */
+[data-theme-toggle] {
+    cursor: pointer;
+
+    & > svg {
+        transition: background-color 150ms, color 150ms;
+    }
+
+    /* A tint of the text color, as the light theme's accent color is barely visible on the bar */
+    &:is(:hover, :focus-visible) > svg:not(.bg-fd-accent) {
+        background-color: color-mix(in oklab, var(--color-fd-foreground) 10%, transparent);
+        color: var(--color-fd-accent-foreground);
+    }
 }
 
 /* Sidebar footer bar: keep the icon links evenly padded, as the link rule above would shift them */
