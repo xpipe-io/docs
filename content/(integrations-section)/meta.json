@@ -2,10 +2,26 @@
   "title": "Integrations",
   "defaultOpen": true,
   "pages": [
-    "../guide/(remote-access)",
-    "../guide/(virtualization)",
-    "../guide/(containers)",
-    "../guide/(cloud)",
-    "../guide/(networks)"
+    "../guide/ssh",
+    "../guide/ssh-auth",
+    "../guide/rdp",
+    "../guide/vnc",
+    "../guide/pssession",
+    "../guide/serial",
+    "../guide/network-devices",
+    "../guide/proxmox",
+    "../guide/kvm",
+    "../guide/vmware",
+    "../guide/hyperv",
+    "../guide/lxc",
+    "../guide/docker",
+    "../guide/podman",
+    "../guide/kubernetes",
+    "../guide/aws",
+    "../guide/hcloud",
+    "../guide/tailscale",
+    "../guide/netbird",
+    "../guide/wireguard",
+    "../guide/teleport"
   ]
 }

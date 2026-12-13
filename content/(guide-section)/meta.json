@@ -6,8 +6,17 @@
     "../guide/connection-search",
     "../guide/file-browser",
     "../guide/terminals",
-    "../guide/(connection-setup)",
-    "../guide/(workflows)",
-    "../guide/(data-and-teams)"
+    "../guide/identities",
+    "../guide/password-manager",
+    "../guide/services",
+    "../guide/proxy",
+    "../guide/abstract-hosts",
+    "../guide/scripting",
+    "../guide/shell-environments",
+    "../guide/desktop-applications",
+    "../guide/mcp",
+    "../guide/sync",
+    "../guide/workspaces",
+    "../guide/team-vault"
   ]
 }

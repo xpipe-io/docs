@@ -177,8 +177,7 @@ html:not(.dark) :is(#nd-sidebar, #nd-sidebar-mobile) {
 }
 
 /* Sidebar sections: every top-level folder of the sidebar tree, the direct children of the tree inside the scroll
-   viewport, is a section (Getting started, Guide, ...) with its subgroups nested inside. Applies to the desktop
-   sidebar and the mobile drawer */
+   viewport, is a section (Getting started, Guide, ...). Applies to the desktop sidebar and the mobile drawer */
 :is(#nd-sidebar, #nd-sidebar-mobile) [data-id$='viewport'] > div > div + div {
     margin-top: 1.5rem;
 }
@@ -190,8 +189,8 @@ html:not(.dark) :is(#nd-sidebar, #nd-sidebar-mobile) {
     font-weight: 500;
 }
 
-/* All sections except the last one, Reference, are always open: their meta.json sets defaultOpen, and their toggle
-   is disabled here. "collapsible": false would be the built-in way, but fumadocs then renders the title with an
+/* All sections are open by default, as their meta.json sets defaultOpen. All except the last one, Reference, are
+   always open, as their toggle is disabled here. "collapsible": false would be the built-in way, but fumadocs then renders the title with an
    invalid className, which causes a React error */
 :is(#nd-sidebar, #nd-sidebar-mobile) [data-id$='viewport'] > div > div:not(:last-child) > button {
     pointer-events: none;

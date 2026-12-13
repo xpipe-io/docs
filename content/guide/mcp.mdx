@@ -5,32 +5,53 @@ description: Interacting with remote connections through an MCP client
 
 ## Introduction
 
-If you haven't heard about it before, the Model Context Protocol (MCP) is an open standard developed by Anthropic. The core idea is to give AI agents a consistent way to connect with tools, services, and data, no matter where they are or how they’re built. If you are using any AI-powered application like Cursor, Claude, or others, you can get started right away as they all support MCP.
+XPipe provides a local MCP server that an MCP client of your choice can connect to. An MCP client has the ability to connect to remote systems, interact with file systems, run commands, and more. You can choose how much freedom you want to give your MCP client and which tools it has access to.
 
-XPipe provides an MCP server on a local HTTP server that an MCP client of your choice can connect to. Once connected, the MCP client can connect to remote systems, interact with file systems, run commands, and more. All tools, including the ones that can modify a system, are available to the MCP client. If you want to prevent modifications for certain systems, you can enable the `Disable scripts` option in the configuration of their connection category. Any tool calls that can potentially modify a system, e.g. running commands or writing files, will then be rejected for connections in that category.
+There are essentially 2 intended ways of using this feature: Through the agent integration (recommended) or manually through your own custom MCP client configuration.
 
-## Getting started
+XPipe comes with a built-in agent integration for terminal-based AI agents. When an agent is configured in the settings, a restricted MCP server is used for the agent sessions launched from XPipe. This restricted server only gives the launched agent access to the connections it was opened for and can't be used by external MCP clients. You don't need to enable anything for this, it works automatically. It also allows you to scope MCP access to only certain systems that you select.
 
-XPipe also comes with a built-in agent integration for terminal-based AI agents. When an agent is configured in the settings, a restricted MCP server is used for the agent sessions launched from XPipe. This restricted server only gives the launched agent access to the connections it was opened for and can't be used by external MCP clients. You don't need to enable anything for this.
+With the external MCP server feature, you can give any MCP client access to control your XPipe instance and connections. This works with all kinds of clients, gives you more configuration flexibility, but does not allow you to scope the access the same way as with the agent integration.
 
 ## Agent integration
 
 XPipe comes with a full integration for all common AI agent harnesses in the terminal, which includes: Claude Code, Codex CLI, GitHub Copilot CLI, Grok CLI, Hermes, Junie, OpenCode, and Qwen Code. It works out of the box and allows you to open a terminal agent session to your remote system with the click of a button. The session is preconfigured so that the agent understands it is working exclusively on the remote system. The session is also isolated to a certain system, meaning that the agent can't just connect to any other systems or do something else that is not approved.
 
-The main focus here is to provide an integration that aligns with XPipe's workflow and security principles. The integration is flexible, meaning that it can connect to your agent wherever it runs: Either on your local machine (not really recommended), or better a sandboxed environment or server, which has the only purpose of running your installed agent. XPipe will then connect your agent sandbox to your remote system that you want to open a session to. Every part is isolated from each other, so the agent can't access any important information like connection credentials, it has only access to a shell to the remote system.
+### Setup
 
-You can switch between the normal mode and agent mode with a new button:
+First, you will have to configure the agent in the settings menu:
 
-There is also support for multi-agent sessions where the agent gets access to many systems at the same time via batch mode. The agent can then perform actions across different systems at the same time, e.g. to coordinate fixing networking issues between multiple systems or upgrading them:
+![](/images/agent-prefs.png)
 
+Then, you can enable switch between the normal mode and agent mode with this button:
 
-You can enable this in the settings menu.
+![](/images/agent-mode.png)
 
+While in agent mode, all regular actions are replaced with agent-equivalent actions. Opening a terminal opens an agent session terminal tab, a show logs action for a container opens an agent session with streaming access to the logs for analysis, opening a serial console will open an agent session where the agent can directly read/write into the raw serial session.
 
-The MCP server also received several upgrades, improved background command support, proper command cancel handling, additional tools, and more.
+![](/images/agents-terminal.png)
 
-You can still use the MCP features with your own custom MCP client as before as well.
+Combined with the [identity modes](), you can automatically log in as different users while in agent mode to only allow the agent restricted access for example.
 
+In addition to all those actions, there is also support for multi-agent sessions where the agent gets access to many systems at the same time via batch mode. The agent can then perform actions across different systems at the same time, e.g. to coordinate fixing networking issues between multiple systems or upgrading them:
+
+![](/images/agents-multi.png)
+
+If you want to allow the agent usage, but only for select systems, you can disable this feature for certain categories as a whole:
+
+![](/images/agent-disable.png)
+
+The agent session launched already contains a lot of context information, e.g. the relevant information about the systems itself, how to interact with individual shells, and more. This will result in your agent having a clear idea on how to work with the system, so you don't need to provide this information yourself.
+
+### Passing additional context
+
+To pass additional global context to the MCP client, for example, information about your network details, you can use the `Additional MCP context` setting. This context is passed to external MCP clients and agents launched from XPipe alike:
+
+![](/images/mcp-context.png)
+
+Individual [connection notes](/guide/hub#connection-notes) that were added to a system are also available to the agent as well. This allows you to configure individual context information for a connection, e.g. individual connection properties or guidelines:
+
+![](/images/mcp-notes.png)
 
 ## External MCP client
 
@@ -46,8 +67,6 @@ Once your client is configured, reloading the MCP integrations should recognize 
 
 Note that the streamable HTTP transport protocol is required. Some clients use SSE by default when connecting via HTTP. If your MCP client uses the SSE transport, then you won't be able to connect to the XPipe MCP server, so make sure it uses the streamable implementation. XPipe will show an error message if a client attempts to connect via SSE.
 
-### The first prompt
-
 To test whether everything works, you can execute your first prompt. You can use the following prompt to see how it works:
 
 ```
@@ -59,10 +78,11 @@ This should call the `list_files` MCP tool of XPipe. Your agent should detect au
 
 ![](/images/mcp-list.png)
 
-## Usage
+If you want to prevent access for certain categories, you can enable the `Disable agents` option in the configuration of their connection category:
 
+![](/images/agent-disable.png)
 
-## Executing proper prompts
+### Executing proper prompts
 
 Simply listing files is a pretty basic use case, not worth the effort of going through a chat if you can do the same in the XPipe file browser. The true value of the MCP integration comes in conjunction with the abilities of the agent LLM to interpret more complex tasks, break them down into smaller steps, execute them via XPipe, interpret the results, and adjust the workflow from there.
 
@@ -82,7 +102,7 @@ Later on, you can move onto unchecked tool invocations if you trust your agent e
 
 ![](/images/mcp-cursor-autorun-all.png)
 
-## Context management
+### Context management
 
 Managing the context is important for the agent to work correctly and to understand your prompts. By default, the client does not know any of your system names in XPipe. This means that it will be unable to identify that you are referring to a system within XPipe.
 
@@ -94,7 +114,9 @@ In a session without this context, however, it will look completely different:
 
 ![](/images/mcp-context-no.png)
 
-On the same note, your agent can remember all the other MCP tool call results as well. If you list the files in a directory, for example, your client will be able to take into account the files that exist in the directory. You then don't need to provide exact paths anymore. If there is only one docker compose config file in a directory, your client will understand the prompt `Check the compose config file for configuration errors` as it knows the exact path to the file you refer to.
+In this case, you would have to suffix your prompt with `in xpipe`, otherwise the agent might not understand that you want to use the XPipe MCP server for this task.
+
+Your agent can remember all the other MCP tool call results as well. If you list the files in a directory, for example, your client will be able to take into account the files that exist in the directory. You then don't need to provide exact paths anymore. If there is only one docker compose config file in a directory, your client will understand the prompt `Check the compose config file for configuration errors` as it knows the exact path to the file you refer to.
 
 ### Passing additional context
 
@@ -106,7 +128,7 @@ Individual [connection notes](/guide/hub#connection-notes) that were added to a 
 
 ![](/images/mcp-notes.png)
 
-## Managing connection configurations
+### Managing connection configurations
 
 The MCP server also offers the tool `call_api`, which allows the MCP client to perform an API call to the HTTP API. This essentially allows the MCP client to add, modify, or remove connection entries from the vault. See the [API docs](/api) for details.
 
@@ -116,7 +138,7 @@ An MCP client usually retrieves the OpenAPI document when it is instructed to us
 
 For advanced usage, it might also make sense to just utilize the [Python API](/guide/python-api) with an AI agent of your choice to create reusable scripts, e.g. to migrate a lot of connection information to XPipe via the API.
 
-## MCP schema reference
+### MCP schema reference
 
 You can find the MCP schema files at https://github.com/xpipe-io/xpipe/tree/master/app/src/main/resources/io/xpipe/app/resources/mcp. The names and parameters of most schemas should be pretty self-explanatory. It is however still good to check them out to discover such things as that the `find_file` tool also supports a recursive search through subdirectories.
 

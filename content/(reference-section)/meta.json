@@ -1,6 +1,6 @@
 {
   "title": "Reference",
-  "defaultOpen": false,
+  "defaultOpen": true,
   "pages": [
     "troubleshoot",
     "reference/security",
