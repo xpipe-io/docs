@@ -1,4 +1,4 @@
-openapi: 3.0.1
+openapi: 3.2.0
 info:
   title: XPipe API Documentation
   description: |
@@ -530,9 +530,7 @@ paths:
         required: true
         content:
           application/octet-stream:
-            schema:
-              type: string
-              format: binary
+            schema: {}
       responses:
         '200':
           description: The operation was successful. The data was stored.
@@ -576,9 +574,7 @@ paths:
           description: The operation was successful. The file was read.
           content:
             application/octet-stream:
-              schema:
-                type: string
-                format: binary
+              schema: {}
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':

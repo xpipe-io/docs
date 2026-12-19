@@ -18,6 +18,9 @@ export const docs = defineDocs({
 
 export default defineConfig({
     mdxOptions: {
-        // MDX options
+        // Show a blurred preview of images while they load instead of letting them pop in
+        remarkImageOptions: {
+            placeholder: 'blur',
+        },
     },
 });

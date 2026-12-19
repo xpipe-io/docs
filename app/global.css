@@ -96,7 +96,7 @@
 
 body {
     background-color: var(--xp-page-color);
-    @apply bg-[url('/images/background-right.png')] bg-[position:right] bg-no-repeat bg-repeat-y md:bg-[url('/images/background-left.png'),_url('/images/background-right.png')] md:bg-[position:left,_right];
+    @apply bg-[url('/images/background-right.svg')] bg-[position:right] bg-no-repeat bg-repeat-y md:bg-[url('/images/background-left.svg'),_url('/images/background-right.svg')] md:bg-[position:left,_right];
     /* The background images stay in place while the content scrolls */
     background-attachment: fixed;
 }

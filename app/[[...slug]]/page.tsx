@@ -52,7 +52,8 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
       <DocsBody>
         <MDX components={{
             ...defaultMdxComponents,
-            img: (props) => <ImageZoom {...(props as any)} />,
+            // Load eagerly instead of next/image's default lazy loading, so screenshots don't pop in while scrolling
+            img: (props) => <ImageZoom {...(props as any)} loading="eager" />,
             Callout,
             Step,
             Steps,
@@ -62,6 +63,10 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
     </DocsPage>
   );
 }
+
+// Every doc page is known at build time. Unknown paths then get the prerendered not-found page,
+// instead of a dynamic render that calls notFound() and only produces an empty error shell as HTML
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return source.generateParams();
