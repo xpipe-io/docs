@@ -7,9 +7,6 @@ export const docs = defineDocs({
     dir: 'content',
     docs: {
         schema: pageSchema,
-        // The date of the last commit that changed a page, used in the sitemap. Requires the full git history,
-        // which is why VERCEL_DEEP_CLONE has to be set to true on Vercel, as it only does a shallow clone by default
-        lastModified: true,
         postprocess: {
             includeProcessedMarkdown: true,
         },
