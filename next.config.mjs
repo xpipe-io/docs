@@ -18,6 +18,8 @@ function currentBranch() {
     }
 }
 
+const branch = currentBranch();
+
 /** @type {import('next').NextConfig} */
 const config = {
     reactStrictMode: true,
@@ -25,7 +27,21 @@ const config = {
     agentRules: false,
     env: {
         // Inlined at build time, e.g. to label the PTB docs
-        DOCS_BRANCH: currentBranch(),
+        DOCS_BRANCH: branch,
+    },
+    async headers() {
+        // The PTB docs are mostly a duplicate of the release docs, so keep search engines from listing them.
+        // A header also covers responses without HTML meta tags, like llms.txt and the .md pages
+        if (branch !== 'ptb') {
+            return [];
+        }
+
+        return [
+            {
+                source: '/:path*',
+                headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+            },
+        ];
     },
     async rewrites() {
         // Markdown versions of pages for AI agents, served by app/llms.mdx

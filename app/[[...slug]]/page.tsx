@@ -15,6 +15,7 @@ import {ImageZoom} from "fumadocs-ui/components/image-zoom";
 import {Step, Steps} from "fumadocs-ui/components/steps";
 import type {ComponentProps} from "react";
 import { branch } from '@/lib/branch';
+import { createMetadata } from '@/lib/metadata';
 
 export default async function Page(props: PageProps<'/[[...slug]]'>) {
   const params = await props.params;
@@ -77,11 +78,14 @@ export async function generateMetadata(props: PageProps<'/[[...slug]]'>): Promis
     const page = source.getPage(params.slug);
     if (!page) notFound();
 
-    return {
+    return createMetadata({
         title: page.data.title,
         description: page.data.description,
-        openGraph: {
-            url: `/${page.slugs.join('/')}`,
+        alternates: {
+            canonical: page.url,
         },
-    };
+        openGraph: {
+            url: page.url,
+        },
+    });
 }
