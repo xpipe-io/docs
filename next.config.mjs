@@ -30,17 +30,21 @@ const config = {
         DOCS_BRANCH: branch,
     },
     async headers() {
+        const noindex = [{ key: 'X-Robots-Tag', value: 'noindex' }];
+
         // The PTB docs are mostly a duplicate of the release docs, so keep search engines from listing them.
         // A header also covers responses without HTML meta tags, like llms.txt and the .md pages
-        if (branch !== 'ptb') {
-            return [];
+        if (branch === 'ptb') {
+            return [{ source: '/:path*', headers: noindex }];
         }
 
+        // The Markdown versions for AI agents would otherwise be indexed as duplicates of the HTML pages.
+        // Agents can still fetch them, unlike with a robots.txt disallow. Pages served as Markdown via the Accept header
+        // keep their HTML URL, which stays indexable
         return [
-            {
-                source: '/:path*',
-                headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
-            },
+            { source: '/:path(.*)\\.md', headers: noindex },
+            { source: '/llms.txt', headers: noindex },
+            { source: '/llms-full.txt', headers: noindex },
         ];
     },
     async rewrites() {

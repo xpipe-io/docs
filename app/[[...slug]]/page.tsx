@@ -16,6 +16,7 @@ import {Step, Steps} from "fumadocs-ui/components/steps";
 import type {ComponentProps} from "react";
 import { branch } from '@/lib/branch';
 import { createMetadata } from '@/lib/metadata';
+import { getStructuredData, serializeJsonLd } from '@/lib/structured-data';
 
 export default async function Page(props: PageProps<'/[[...slug]]'>) {
   const params = await props.params;
@@ -27,6 +28,8 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
   const { preloaded } = await openapi.preloadOpenAPIPage(page);
 
   const MDX = page.data.body;
+  // The MDX content renders synchronously top to bottom, so this numbers the images in document order
+  let imageIndex = 0;
   // Markdown version served by app/llms.mdx, the root page is at /index.md
   const markdownUrl = page.url === '/' ? '/index.md' : `${page.url}.md`;
   // GitHub links point to the branch the docs are built from, e.g. ptb for the PTB docs
@@ -44,6 +47,10 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
       sha: branch,
       path: githubPath,
     }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(getStructuredData(page)) }}
+      />
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
       <div className="flex flex-row flex-wrap gap-2 items-center border-b pb-6">
@@ -53,8 +60,19 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
       <DocsBody>
         <MDX components={{
             ...defaultMdxComponents,
-            // Load eagerly instead of next/image's default lazy loading, so screenshots don't pop in while scrolling
-            img: (props) => <ImageZoom {...(props as any)} loading="eager" />,
+            // The first screenshots are loaded eagerly, as they are usually visible right away, with the first one at a
+            // high priority as it is often the largest element. The rest are loaded lazily, browsers start fetching
+            // those well before they scroll into view and the blur placeholders cover the remaining delay
+            img: (props) => {
+                const index = imageIndex++;
+                return (
+                    <ImageZoom
+                        {...(props as any)}
+                        loading={index < 3 ? 'eager' : 'lazy'}
+                        fetchPriority={index === 0 ? 'high' : undefined}
+                    />
+                );
+            },
             Callout,
             Step,
             Steps,

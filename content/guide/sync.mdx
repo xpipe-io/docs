@@ -76,19 +76,19 @@ By default, no connection categories are set to sync so that you have explicit c
 To have your connections of a category put inside your git repository, you first need to change its sync configuration.
 In your `Connections` tab under the category overview on the left side, you can open the category configuration menu either by right-clicking the category or click on the `⚙️` icon when hovering over the category, and then clicking on the `🔧` configure button.
 
-![category-config](/images/category-config.png)
+![](/images/category-config.png)
 
 Then, set the `Sync with git repository` value to `Yes` to sync the category and connections to your git repository.
 This will add all syncable connections in that category to the git repository.
 The sync settings for a category are inherited by default from its parent if not explicitly set.
 
-![sync-add](/images/sync-add.png)
+![](/images/sync-add.png)
 
 ## Adding external files to git
 
 When everything is set up, you have the option to add any additional files such as SSH keys, identities, and various other data files to git as well. Next to every file chooser is a git button that will add the file to the git repository:
 
-![sync-file](/images/sync-file.png)
+![](/images/sync-file.png)
 
 These files are then added to the git vault data directory and committed in encrypted form. This means that any files you add to git, such as keys, are only committed in encrypted form just as other secrets.
 

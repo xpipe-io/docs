@@ -16,7 +16,7 @@ XPipe's scripting functionality for shells allows you to extend and customize yo
 
 Each remote system you connect to has only specific shells installed. This can include something like cmd, powershell, bash, etc. Any scripts you create will also be bound to a certain shell. For example, if you create a bash script, it won't run on a Windows system. If you create a zsh script but your system does not have zsh installed, then you won't be able to run the script there as well. Therefore, the first choice you have to make is which shell type you are creating a script for:
 
-![script-dialects](/images/script-dialects.png)
+![](/images/script-dialects.png)
 
 Any script declared as a `sh` script will be able to run in any posix-related system environment. If you intend to run a basic script on many different systems, then using only `sh` syntax for your scripts is the best solution. For Linux servers, focusing on bash scripts is also a good target for compatibility.
 
@@ -30,7 +30,7 @@ A `sh` script can be sourced by `bash` or `zsh` login shell as those are compati
 
 Each script has a toggle that you can use to enable or disable a script. A script must first be enabled for it to appear anywhere in XPipe. This toggle allows you to control which scripts you want to use at the moment, so you can ignore the ones you don't need without having to delete them. You can also enable whole groups of scripts by toggling the group itself:
 
-![script-toggle](/images/script-toggle.png)
+![](/images/script-toggle.png)
 
 It is usually a good idea to check if a script is actually enabled if it is not run or does not appear in the menus as expected.
 
@@ -38,7 +38,7 @@ It is usually a good idea to check if a script is actually enabled if it is not 
 
 Since you can use a script in several different scenarios, you should first choose which execution type you want to create the script for. These different types are explained in detail below.
 
-![script-types](/images/script-types.png)
+![](/images/script-types.png)
 
 You can also check multiple boxes for a script's execution types if you want to use it in multiple scenarios.
 
@@ -46,7 +46,7 @@ You can also check multiple boxes for a script's execution types if you want to 
 
 You can either edit scripts in-place in the text box or use the external edit button in the top right corner to launch an external text editor:
 
-![script-content](/images/script-content.png)
+![](/images/script-content.png)
 
 Any changes you make in the launched external editor will be automatically applied when you save. Using an editor is recommended to have full support for any shell syntax you want to use. The file extension is applied automatically, meaning that your external editor should pick up what kind of script do you are creating.
 
@@ -56,7 +56,7 @@ When creating scripts, a shebang line for shells that support it is not necessar
 
 For more complex scripting tasks, it is also possible to create multiple independent reusable script parts, each of which performs a specific task. If you want to bring them all together, you can create a script with those other scripts as dependencies. This will make all the dependent scripts run before the actual script, allowing you to chain multiple scripts together and avoid duplication.
 
-![script-dependencies](/images/script-dependencies.png)
+![](/images/script-dependencies.png)
 
 ## Script types
 
@@ -70,7 +70,7 @@ Any script that is enabled, compatible with the remote system's shell, and marke
 
 As a simple example, you can create a script like this
 
-![script-alias](/images/script-alias.png)
+![](/images/script-alias.png)
 
 to have your aliases available in your remote shells.
 
@@ -78,7 +78,7 @@ to have your aliases available in your remote shells.
 
 As an alternative to having all enabled init scripts run whenever a remote shell session is started, you can also create shell environment configurations to use only a selected subset of scripts specific to this environment. These don't even need to be enabled to run.
 
-![script-env](/images/script-env.png)
+![](/images/script-env.png)
 
 This is also useful if you're looking to run scripts as a different user, e.g. as root. Shell environments provide the ability to launch them elevated via sudo, so any scripts you run in them will also be run as root.
 
@@ -86,7 +86,7 @@ This is also useful if you're looking to run scripts as a different user, e.g. a
 
 Scripts can also be run on demand on any system from the connection hub. Any script that is enabled, compatible with the remote system's shell, and marked as a runnable script can be run from the script context menu for a connection.
 
-![scripts-hub](/images/scripts-hub.png)
+![](/images/scripts-hub.png)
 
 This is useful for actions you want to perform at any time. In this example, you can create a simple script for a frequently performed action, e.g.:
 
@@ -104,7 +104,7 @@ All file browser sessions that work through shell connections also support the e
 
 Any script that is enabled, compatible with the file browser session shell, and marked as a file script will appear in the file browser context menu.
 
-![script-browser-menu](/images/script-browser-menu.png)
+![](/images/script-browser-menu.png)
 
 #### Arguments
 
@@ -118,7 +118,7 @@ You can either run the script in a new terminal window, in the file browser to j
 
 For example, if you want to create a script that diffs two files, using the script
 
-![script-diff](/images/script-diff.png)
+![](/images/script-diff.png)
 
 will allow you to do this by running the script with two files selected.
 
@@ -130,7 +130,7 @@ A session script is intended to be called in a shell session in your terminal. A
 
 For example, with a simple shell script like
 
-![script-shell](/images/script-shell.png)
+![](/images/script-shell.png)
 
 you can run the commands on any compatible system with `git-push.sh "<message>"` in a terminal session if the script is enabled. The script file will be automatically created by XPipe in the background on the target system and added to the temporary terminal session PATH so that you can run it immediately.
 
