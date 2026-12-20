@@ -47,6 +47,16 @@ const config = {
             { source: '/llms-full.txt', headers: noindex },
         ];
     },
+    async redirects() {
+        // Old page locations that are still linked from released XPipe versions and older documents like the EULA
+        return [
+            { source: '/security', destination: '/reference/security', permanent: true },
+            { source: '/privacy-policy', destination: '/legal/privacy-policy', permanent: true },
+            { source: '/reporter-privacy-policy', destination: '/legal/reporter-privacy-policy', permanent: true },
+            { source: '/end-user-license-agreement', destination: '/legal/end-user-license-agreement', permanent: true },
+            { source: '/terms-of-service', destination: '/legal/terms-of-service', permanent: true },
+        ];
+    },
     async rewrites() {
         // Markdown versions of pages for AI agents, served by app/llms.mdx
         return [

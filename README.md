@@ -2,17 +2,28 @@
 
 The sources of the XPipe documentation site.
 
-This is a Next.js application. To run a development server:
+This is a Next.js application built with Fumadocs. To install the dependencies and run a development server:
 
 ```bash
+npm install
 npm run dev
-# or
-pnpm dev
-# or
-yarn dev
 ```
 
 Open http://localhost:3000 with your browser to see the result.
+
+## Content
+
+The pages are MDX files in `content/`. Folders in parentheses like `(guide-section)` only group pages in the sidebar
+and are not part of the URL, the sidebar order is defined by their `meta.json` files.
+
+## API reference
+
+The pages in `content/api` are generated from the OpenAPI document in `public/openapi.yaml`. After changing it,
+regenerate them with:
+
+```bash
+node scripts/generate-openapi.mjs
+```
 
 ## PTB docs
 
@@ -26,4 +37,4 @@ resources:
 - [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js
   features and API.
 - [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [Fumadocs](https://fumadocs.vercel.app) - learn about Fumadocs
+- [Fumadocs](https://www.fumadocs.dev) - learn about Fumadocs
