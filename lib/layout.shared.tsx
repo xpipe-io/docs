@@ -11,11 +11,11 @@ export function baseOptions(): BaseLayoutProps {
         nav: {
             title: (
                 <>
+                    {/* Decorative, the text next to it already names the link */}
                     <Image
-                        alt="XPipe Logo"
+                        alt=""
                         src={Logo}
                         className="w-[20px] md:w-[22px] block"
-                        aria-label="XPipe"
                     />
                     <span className="font-medium text-[15px]">{isPtb ? 'XPipe PTB' : 'XPipe'}</span>
                 </>
