@@ -197,6 +197,22 @@ To interact with kitty, XPipe communicates with the kitty socket interface direc
 
 [Ghostty terminal](https://ghostty.org/) is currently available for Linux and macOS. The feature set it differs between these two platforms, however. On Linux, Ghostty is missing tabbing support and can only be recommended to be used with a terminal multiplexer. On macOS, tabs are supported, so it can be properly used without a multiplexer there.
 
+### Rex
+
+[Rex](https://superlogical.com/rex) is a modern terminal where all sessions run on a local server in the background. XPipe supports it on macOS. The integration supports tabs and split terminal views and can be recommended to be used. Limitations are missing tab color support.
+
+XPipe opens all of its connections as tabs in a separate Rex session called `xpipe`, so they don't get mixed up with your own sessions. You can switch between the sessions with the session picker in the title bar:
+
+![](/images/rex-session.png)
+
+Since Rex sessions keep running in the background, the tabs from the last time you used XPipe might still be around. When you open the first terminal after starting XPipe, any existing `xpipe` session is closed and a new one is created. You should therefore not use the `xpipe` session for anything that you want to keep running.
+
+By default, Rex does not allow other applications to select a tab, so new tabs opened by XPipe might stay in the background until you select them yourself. To have new tabs shown right away, enable the **Remote Control** setting at the bottom of the Rex settings under **General -> Client Info**:
+
+![](/images/rex-settings.png)
+
+If you don't enable this setting, the shell sessions will still open. It won't however be able to select the new tab automatically.
+
 ### Konsole
 
 [Konsole](https://konsole.kde.org/) is the default terminal shipped with KDE. It can be used with XPipe effectively, provided that it is correctly configured to support opening tabs from the outside. By default, the single instance mode is disabled. It is, however, required for XPipe to be able to open tabs. You can enable this setting in the Konsole settings:

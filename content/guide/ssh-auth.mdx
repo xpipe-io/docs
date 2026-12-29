@@ -27,7 +27,13 @@ To supply a password for the SSH authentication, you can choose out of multiple 
 
 - **Password manager**: For a more managed approach, you can also retrieve passwords from your password manager. See the [password manager](/guide/password-manager) documentation on how to configure this.
 
-- **Custom command**: The last option gives you the ability to run a custom command to retrieve the password, which can be useful if you have a self-built system for password retrieval. This will execute the command and read any password from stdout
+- **Custom command**: You can also run a custom command to retrieve the password, which can be useful if you have a self-built system for password retrieval. The command is executed in your local shell and has to print only the raw password to stdout as a single line. The retrieved password is cached for 30 seconds
+
+- **Joined password authentication + MFA code**: Some systems expect the password and an MFA code to be entered together in a single prompt. With this option, XPipe will ask you for the current code on login and append it to the password. For the password itself, you can choose any of the other options listed here. If the system requires a separator between the password and the code, you can specify it as the delimiter. For example, the delimiter `,` will send `password,123456`. If you choose **None** for the password, only the code is sent. When the password is needed for something else like sudo, it is used without a code
+
+<Callout type="info">
+    If your system asks for the password and the MFA code in two separate prompts, you don't need the joined option. XPipe will show you the prompt for the code when you connect.
+</Callout>
 
 ## Key-based authentication
 
@@ -37,7 +43,7 @@ XPipe supports all established key-based authentication methods for SSH. Since i
 
 By default, your selection will override any externally configured key. For example, if you have a local SSH agent running, XPipe will prevent it from supplying its keys unless you select the agent option here. This is to guarantee reliability when authenticating.
 
-Many key selections also support passphrases. For passphrases, you have the same retrieval options as for passwords.
+Many key selections also support passphrases. For passphrases, you have the same retrieval options as for passwords, except for the joined MFA code option.
 
 ### In-place key
 
