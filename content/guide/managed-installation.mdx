@@ -11,16 +11,16 @@ If you're looking for options to install XPipe on systems either using some pack
 
 ### Winget
 
-There is a winget package available that uses the .msi installer. It can be installed for your current user with the following command:
-
-```bash
-winget install xpipe-io.xpipe --source winget
-```
-
-If you want to install the package for all users, you can do so by passing the machine scope and running the command as an Administrator:
+There is a winget package available that uses the .msi installer. It can be installed for all users with the following command, which requires Administrator privileges:
 
 ```bash
 winget install xpipe-io.xpipe --source winget --scope machine
+```
+
+If you want to install the package only for your current user, you can do so by passing the user scope:
+
+```bash
+winget install xpipe-io.xpipe --source winget --scope user
 ```
 
 Note that due to the manual winget package PR approval process, new versions might take 1-2 days to become available in winget.
